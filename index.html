@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.000 Năm Lịch Sử Trong Một Chạm</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:search" content="Ứng dụng học lịch sử Việt Nam cho học sinh lớp 6 đến lớp 9: một dòng sông thời gian 12 bến, mỗi bến có video hoạt hình có lời đọc và phụ đề, hoạt cảnh tóm tắt với mốc thời gian, chứng cứ để tự rút ra nhận xét, 10 câu hỏi ôn tập mỗi bến lấy từ sách giáo khoa Lịch sử và Địa lí 6, 7, 8, 9 và thẻ đọc thêm về Quảng Ninh. Có sổ tay ôn câu sai, lăng kính theo lớp và chủ đề, đề ôn tập theo từng lớp. Giống một bài học tương tác kiểu dòng thời gian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#0c1d1c);--ink:light-dark(#1b1a17,#ecece6);--soft:light-dark(#5a5850,#a9b3ae);--river:light-dark(#0e5c57,#3fa69a);--riv2:light-dark(#d9ebe7,#123533);--red:light-dark(#c2321b,#ff7a5c);--gold:light-dark(#b07a1e,#e4b45a);--card:light-dark(#ffffff,#142a28);--line:light-dark(#dcd8cc,#2a4441);--ok:light-dark(#1d7a3e,#6fd28f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+body.lop{font-size:19px}
+h1,h2,h3{line-height:1.08;margin:0}
+h1{font-size:clamp(30px,5.4vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3.6vw,34px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:.4em 0}
+button,input{font:inherit;font-size:16px}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.pri{background:var(--river);border-color:var(--river);color:#fff;font-weight:600}
+button.red{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{background:var(--river);color:#fff}
+header.top p{color:#e3f1ee;max-width:60ch}
+.note{font-size:14px;color:var(--soft)}
+header.top .note{color:#cfe6e1}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hidden{display:none!important}
+/* river */
+#rvwrap{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+#river{display:block;width:100%;height:auto;max-width:none}
+.rv-khoang{font:600 18px "Be Vietnam Pro",sans-serif;fill:var(--soft)}
+.rvkey{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:6px 0}
+.rvkey b{color:var(--red)}
+.rv-label{font:600 22px "Be Vietnam Pro",sans-serif;fill:var(--ink)}
+.rv-moc{font:800 24px "Be Vietnam Pro",sans-serif;fill:var(--red)}
+.rv-node{cursor:pointer}
+.rv-node:focus{outline:none}.rv-node:focus circle.ring{stroke:var(--gold);stroke-width:5}
+.lens{font-size:14px;padding:6px 12px;min-height:40px;border-radius:999px}
+.lens.on{background:var(--gold);border-color:var(--gold);color:#1b1a17}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+/* stop */
+.steps{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.vbox video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#000}
+.steps button{flex:none}
+.steps button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:var(--river);color:#fff;aspect-ratio:9/12;max-height:72vh;margin:0 auto;max-width:460px;display:flex;flex-direction:column;justify-content:space-between}
+.stage .mocbig{font-size:clamp(40px,11vw,64px);font-weight:800;line-height:1;padding:22px 20px 0;letter-spacing:-.5px}
+.stage .ttl{font-size:22px;font-weight:700;padding:6px 20px 0}
+.stage svg{width:100%;height:0;flex:1 1 0;min-height:90px}
+.stage .sub{background:rgba(0,0,0,.45);padding:12px 18px;font-size:17px;line-height:1.45;min-height:5.2em}
+.stage .bar{position:absolute;top:8px;left:12px;right:12px;display:flex;gap:4px}
+.stage .bar i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
+.stage .bar i.done{background:#fff}
+.stage .tag{position:absolute;top:18px;right:14px;font-size:12px;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:6px}
+.fade{animation:fd .5s ease}
+@keyframes fd{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+.ev{display:flex;flex-direction:column;gap:6px}
+.ev b.k{font-size:13px;color:var(--river);font-weight:700}
+.ev figure{margin:0 0 6px}.ev img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);background:#fff}.ev figcaption{font-size:13px;color:var(--soft);font-style:italic;margin-top:4px;line-height:1.4}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.opt.pick{border-color:var(--gold);border-width:3px}
+.fb{border-left:4px solid var(--river);padding:8px 12px;background:var(--riv2);border-radius:6px;margin:8px 0}
+.lv{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--riv2);color:var(--river)}
+.ds{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.ds .tf{display:flex;gap:6px}
+.ds .tf button{min-width:64px}
+.ds .tf button.sel{background:var(--ink);color:var(--bg)}
+.ds .tf button.ok{border-color:var(--ok);border-width:3px}.ds .tf button.no{border-color:var(--bad);border-width:3px}
+input[type=text]{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:10em}
+.que{background:var(--gold);color:#1b1a17;border-radius:16px;padding:18px}
+.que h3{font-size:22px}
+.qfig{margin:10px 0 12px}.qfig img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}.qfig figcaption{font-size:12.5px;margin-top:4px;opacity:.8}
+.qh{margin:12px 0 2px}.qgn{border-top:1px dashed rgba(0,0,0,.35);padding-top:8px;margin-top:10px}.qsrc{margin-top:10px}.qsrc a{color:inherit}
+.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.prog i{display:block;height:100%;background:var(--red)}
+.big{font-size:clamp(34px,6vw,52px);font-weight:800;color:var(--red);line-height:1}
+.timer{font-weight:800;font-size:20px;color:var(--red)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header.hero{background:radial-gradient(120% 90% at 70% 0%,#17423e 0%,#0b1f1d 60%,#081514 100%);color:#fff;padding-top:clamp(14px,3vw,32px)}
+body.athome header.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header.hero .poster{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 1px rgba(228,180,90,.35);animation:fd .8s ease}
+.hero-cta{margin-top:20px}
+.hero-btns{gap:12px;margin-bottom:12px}
+button.cta{background:linear-gradient(180deg,#e0472c,#b8301a);border:0;color:#fff;font-weight:800;font-size:18px;padding:12px 24px;border-radius:999px;animation:pulse 2.2s ease-in-out infinite}
+button.ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff;border-radius:999px}
+button.ghost:hover{background:rgba(255,255,255,.12)}
+@keyframes pulse{0%,100%{box-shadow:0 6px 18px rgba(194,50,27,.45),0 0 0 0 rgba(228,180,90,.6)}50%{box-shadow:0 6px 18px rgba(194,50,27,.45),0 0 0 14px rgba(228,180,90,0)}}
+body:not(.athome) header.hero .poster,body:not(.athome) .hero-cta{display:none}
+body:not(.athome) header.hero{padding-bottom:18px}
+.rv-node.nxt .ring{animation:ringp 1.6s ease-in-out infinite}
+@keyframes ringp{0%,100%{stroke-width:7}50%{stroke-width:14}}
+@media (prefers-reduced-motion:reduce){button.cta,.rv-node.nxt .ring,header.hero .poster{animation:none}}
+footer{border-top:1px solid var(--line)}
+.topnav{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-top:-8px;box-shadow:0 6px 8px -8px rgba(0,0,0,.35)}
+</style>
+</head>
+<body>
+<header class="top band hero"><div class="wrap">
+<h1>4.000 Năm Lịch Sử Trong Một Chạm</h1>
+<img class="poster" src="thumb.jpg" width="1200" height="630" alt="Áp phích 4.000 Năm Lịch Sử Trong Một Chạm: học lịch sử Việt Nam lớp 6 đến lớp 9, 12 bến thời gian, 12 video hoạt hình, chứng cứ tự khám phá, 120 câu hỏi ôn tập. Bốn học sinh cùng xem điện thoại, phía sau là dòng thời gian từ trống đồng, thành cổ, thuyền buồm đến thành phố ngày nay.">
+<div class="hero-cta">
+<div class="row hero-btns"><button class="cta" id="hStart">▶ Chạm để bắt đầu học</button><button class="ghost" id="hRiver">Xem dòng sông 12 bến ↓</button><button class="ghost" id="hExam">Làm đề ôn tập</button></div>
+<p>Chạm vào một bến trên dòng sông thời gian để xem hoạt cảnh ngắn, tự tìm hiểu chứng cứ và ôn tập lịch sử Việt Nam theo chương trình lớp 6 đến lớp 9.</p>
+<p class="note">Mỗi bến có một video hoạt hình có lời đọc và phụ đề, một hoạt cảnh tóm tắt, chứng cứ để tự rút ra nhận xét và 10 câu hỏi ôn tập. Nội dung bám theo sách giáo khoa Lịch sử và Địa lí 6, 7, 8, 9 (bộ Kết nối tri thức với cuộc sống).</p>
+</div>
+</div></header>
+<main id="app"></main>
+<footer class="band"><div class="wrap note">
+<p>“4.000 năm” là cách nói truyền thống về chiều dài lịch sử dân tộc. Nội dung soạn theo chương trình giáo dục phổ thông 2018, sách giáo khoa Lịch sử và Địa lí 6, 7, 8, 9 (bộ Kết nối tri thức với cuộc sống), phần Lịch sử. Thẻ “Lúc ấy, ở quê em” là tư liệu địa phương Quảng Ninh để đọc thêm. Ứng dụng không hỏi tên hay thông tin cá nhân; tiến độ học chỉ lưu trên máy này.</p>
+</div></footer>
+<script>
+const BEN = [
+{id:1, ten:"Thời nguyên thủy", moc:"Đồ đá, đồ đồng", khoang:"Từ thời Người tối cổ đến thời đại đồ đồng", lop:"6", mau:"#8a5a2b", hinh:"da",
+ canh:[
+  {"moc":"Người tối cổ","tieu":"Người tối cổ trên đất Việt","loi":"Ở hang Thẩm Khuyên, Thẩm Hai (Lạng Sơn) đã tìm thấy răng của Người tối cổ; công cụ đá được tìm thấy ở núi Đọ (Thanh Hóa), An Khê (Gia Lai), Xuân Lộc (Đồng Nai), An Lộc (Bình Phước)."},
+  {"moc":"Hang động, mái đá","tieu":"Sống nhờ thiên nhiên","loi":"Người nguyên thủy sống trong hang động, mái đá, săn bắt, hái lượm và ghè đẽo đá làm công cụ."},
+  {"moc":"Cải tiến công cụ","tieu":"Biết mài đá","loi":"Dần dần, con người biết mài đá, làm ra rìu, bôn, chày, cuốc đá, và biết trồng trọt, chăn nuôi."},
+  {"moc":"Thời đại đồ đồng","tieu":"Phùng Nguyên – Đồng Đậu – Gò Mun","loi":"Qua các văn hóa Phùng Nguyên, Đồng Đậu, Gò Mun, đồ đồng ngày càng nhiều; con người dùng cày có lưỡi bằng đồng để cày ruộng, trồng lúa, và định cư ven các dòng sông lớn."}],
+ chot:"Từ hòn đá đến mảnh đồng, tổ tiên ta mở đầu hành trình hàng nghìn năm.",
+ chungcu:[
+  {"loai":"Hiện vật","ten":"Công cụ đá mài","mota":"Người nguyên thủy ở Việt Nam từ chỗ chỉ biết ghè đẽo đã biết mài đá, làm ra rìu, bôn, chày, cuốc đá.","hinh":"images/cc-01-1-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 6, bài 5, không phải ảnh tư liệu."},
+  {"loai":"Tư liệu","ten":"Hang Thẩm Khuyên, Thẩm Hai","mota":"Ở hang Thẩm Khuyên, Thẩm Hai (Lạng Sơn) đã tìm thấy răng của Người tối cổ.","hinh":"images/cc-01-2-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 6, bài 4, không phải ảnh tư liệu."},
+  {"loai":"Bản đồ","ten":"Nơi tìm thấy công cụ đá","mota":"Công cụ đá được tìm thấy ở núi Đọ (Thanh Hóa), An Khê (Gia Lai), Xuân Lộc (Đồng Nai), An Lộc (Bình Phước).","hinh":"images/cc-01-3.jpg","nguon":"Hình minh họa, dựng lại theo mô tả trong SGK Lịch sử và Địa lí lớp 6, bài 4, không phải ảnh tư liệu."}],
+ nhanxet:[
+  {"t":"Người tối cổ đã có mặt trên đất Việt Nam, và người nguyên thủy dần cải tiến công cụ lao động.","dung":true,"g":"Đúng. Răng Người tối cổ ở Lạng Sơn (chứng cứ 2), công cụ đá ở nhiều nơi (chứng cứ 3) và công cụ đá mài (chứng cứ 1) cho thấy điều đó."},
+  {"t":"Người nguyên thủy ở Việt Nam chỉ biết ghè đẽo đá, chưa biết mài đá.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 1: họ đã biết mài đá, làm ra rìu, bôn, chày, cuốc đá."},
+  {"t":"Dấu tích người nguyên thủy chỉ được tìm thấy ở một tỉnh phía Bắc.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 3: công cụ đá có ở Thanh Hóa, Gia Lai, Đồng Nai, Bình Phước."}],
+ que:{"ten":"Người tiền sử ở vùng vịnh Hạ Long","doan":[{"h":"Giai đoạn 1 · Văn hóa Soi Nhụ (khoảng 18.000 đến 7.000 năm trước)","t":"Khi ấy mực nước biển thấp hơn ngày nay khoảng 110 đến 120 m, vùng vịnh Hạ Long là một đồng bằng cổ có núi đá vôi. Người tiền sử sống trong hang, săn bắt, hái lượm và ăn ốc nước ngọt; đến cuối giai đoạn mới thấy vỏ nhuyễn thể và xương cá biển. Hang Soi Nhụ trong vịnh Bái Tử Long được phát hiện năm 1964, khai quật năm 1967."},{"h":"Giai đoạn 2 · Văn hóa Cái Bèo (khoảng 7.000 đến 5.000 năm trước)","t":"Biển dâng dần lên, cư dân sống gần bờ biển, vừa săn bắt, hái lượm vừa đánh cá; họ ăn nhiều khoai môn, củ từ và quả sồi. Di chỉ Cái Bèo ở đảo Cát Bà (Hải Phòng), cùng vùng vịnh, do nhà khảo cổ học M. Colani phát hiện năm 1938."},{"h":"Giai đoạn 3 · Văn hóa Hạ Long (khoảng 5.000 đến 3.000 năm trước)","t":"Đã tìm thấy gần 50 di tích trên các đảo và dọc bờ biển từ Móng Cái đến Vân Đồn, có công cụ đá mài và đồ gốm, tiêu biểu là di chỉ Ngọc Vừng (Vân Đồn). Cư dân sống chủ yếu nhờ đánh cá và khai thác biển. Ở di chỉ Bãi Bến (đảo Cát Bà) còn tìm thấy dấu vết lúa và kê khoảng 4.000 năm trước. Các tài liệu ghi niên đại hơi khác nhau, có bài ghi khoảng 4.500 đến 3.000 năm trước."}],"hinhsau":3,"hinh":"images/que-01-ai.jpg","hinhghi":"Minh họa tạo bằng trí tuệ nhân tạo (Google Flow) cho giai đoạn cư dân ven biển về sau (văn hóa Hạ Long). Khung cảnh do AI hình dung, không gắn với một niên đại cụ thể và không phải ảnh tư liệu.","ghinho":"Người tiền sử đã sống ở vùng vịnh Hạ Long qua nhiều giai đoạn: từ hang động khi biển còn lùi xa, đến các làng ven biển sống nhờ đánh cá.","nguon":[{"ten":"Wang và cộng sự, “Rice and millet cultivated in Ha Long Bay of Northern Vietnam 4000 years ago”, Frontiers in Plant Science, 2022","u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC9666789"},{"ten":"Báo Nhân Dân, “Dấu ấn người xưa ở Vịnh Hạ Long”, 14/11/2024","u":"https://special.nhandan.vn/dau-an-nguoi-xua-o-vinh-ha-long/index.html"},{"t":"Văn hóa Soi Nhụ","u":"https://vi.wikipedia.org/wiki/Văn_hóa_Soi_Nhụ"},{"t":"Văn hóa Hạ Long","u":"https://vi.wikipedia.org/wiki/Văn_hóa_Hạ_Long"},{"t":"Quảng Ninh","u":"https://vi.wikipedia.org/wiki/Quảng_Ninh"}],"mota":"Khi ấy mực nước biển thấp hơn ngày nay khoảng 110 đến 120 m, vùng vịnh Hạ Long là một đồng bằng cổ có núi đá vôi. Người tiền sử sống trong hang, săn bắt, hái lượm và ăn ốc nước ngọt; đến cuối giai đoạn mới thấy vỏ nhuyễn thể và xương cá biển. Hang Soi Nhụ trong vịnh Bái Tử Long được phát hiện năm 1964, khai quật năm 1967. Biển dâng dần lên, cư dân sống gần bờ biển, vừa săn bắt, hái lượm vừa đánh cá; họ ăn nhiều khoai môn, củ từ và quả sồi. Di chỉ Cái Bèo ở đảo Cát Bà (Hải Phòng), cùng vùng vịnh, do nhà khảo cổ học M. Colani phát hiện năm 1938. Đã tìm thấy gần 50 di tích trên các đảo và dọc bờ biển từ Móng Cái đến Vân Đồn, có công cụ đá mài và đồ gốm, tiêu biểu là di chỉ Ngọc Vừng (Vân Đồn). Cư dân sống chủ yếu nhờ đánh cá và khai thác biển. Ở di chỉ Bãi Bến (đảo Cát Bà) còn tìm thấy dấu vết lúa và kê khoảng 4.000 năm trước. Các tài liệu ghi niên đại hơi khác nhau, có bài ghi khoảng 4.500 đến 3.000 năm trước."},
+ hoi:[
+  {"lv":"B","q":"Người nguyên thủy ở Việt Nam sống chủ yếu ở đâu?","a":["Trong hang động, mái đá hoặc túp lều lợp cỏ khô, lá cây","Trong nhà xây bằng gạch","Trong thành lũy kiên cố","Trên những con thuyền lớn"],"d":0,"g":"Bài 5: họ sống chủ yếu trong các hang động, mái đá hoặc túp lều lợp cỏ khô, lá cây."},
+  {"lv":"B","q":"Ở hang Thẩm Khuyên, Thẩm Hai (Lạng Sơn), đã tìm thấy gì của Người tối cổ?","a":["Răng","Trống đồng","Lưỡi cày bằng đồng","Đồ trang sức bằng vàng"],"d":0,"g":"Bài 4: đã tìm thấy răng của Người tối cổ."},
+  {"lv":"B","q":"Công cụ đá được tìm thấy ở núi Đọ thuộc tỉnh nào?","a":["Thanh Hóa","Lạng Sơn","Gia Lai","Bình Phước"],"d":0,"g":"Bài 4: núi Đọ thuộc Thanh Hóa."},
+  {"lv":"B","q":"Văn hóa tiền Sa Huỳnh thời đại đồ đồng ở vùng nào?","a":["Trung Bộ","Bắc Bộ","Nam Bộ","Tây Bắc"],"d":0,"g":"Bài 6: Phùng Nguyên, Đồng Đậu, Gò Mun ở Bắc Bộ; tiền Sa Huỳnh ở Trung Bộ; Đồng Nai ở Nam Bộ."},
+  {"lv":"H","q":"Từ Phùng Nguyên đến Đồng Đậu và Gò Mun, hiện vật bằng đồng thay đổi thế nào?","a":["Ngày càng nhiều, ở Gò Mun chiếm hơn một nửa","Ngày càng ít đi","Không thay đổi","Chỉ có ở Phùng Nguyên"],"d":0,"g":"Bài 6: Phùng Nguyên có mẩu gỉ đồng, mẩu đồng thau nhỏ; Đồng Đậu khá phổ biến; Gò Mun chiếm hơn một nửa."},
+  {"lv":"H","q":"Việc người nguyên thủy biết mài đá, làm ra rìu, bôn, chày, cuốc đá cho thấy điều gì?","a":["Công cụ lao động được cải tiến","Con người đã biết đúc tiền","Nhà nước đã ra đời","Con người bỏ hẳn săn bắt, hái lượm"],"d":0,"g":"Bài 5: người nguyên thủy từng bước cải tiến công cụ, từ ghè đẽo đến mài đá."},
+  {"lv":"V","q":"Một bạn nói: “Người nguyên thủy chỉ sống nhờ săn bắt, hái lượm.” Theo sách giáo khoa, cần bổ sung điều gì?","a":["Họ còn tự trồng trọt, chăn nuôi","Họ còn buôn bán bằng tiền","Họ còn sống trong thành lũy","Họ còn đi biển buôn bán xa"],"d":0,"g":"Bài 5: thức ăn gồm sản phẩm săn bắt, hái lượm và tự trồng trọt, chăn nuôi."},
+  {"lv":"V","q":"Sắp xếp sự cải tiến công cụ theo đúng trình tự thời gian.","a":["Ghè đẽo đá → Mài đá → Dùng đồ đồng","Dùng đồ đồng → Mài đá → Ghè đẽo đá","Mài đá → Dùng đồ đồng → Ghè đẽo đá","Mài đá → Ghè đẽo đá → Dùng đồ đồng"],"d":0,"g":"Từ ghè đẽo đến mài đá (Bài 5), rồi đến thời đại đồ đồng (Bài 6)."},
+  {"ds":1,"q":"Đọc tư liệu: “Người nguyên thủy sống chủ yếu trong các hang động, mái đá hoặc túp lều lợp cỏ khô, lá cây. Họ làm đồ trang sức như viên đất nung dùi lỗ, vỏ ốc mài thủng; người chết được chôn theo công cụ và đồ trang sức.”","y":[["Nơi ở chủ yếu của người nguyên thủy là hang động, mái đá hoặc túp lều.",true],["Người nguyên thủy đã có đời sống tinh thần, thể hiện qua đồ trang sức và việc chôn cất.",true],["Người nguyên thủy ở trong nhà xây bằng gạch.",false],["Đồ trang sức của họ làm bằng vàng, bạc.",false]],"g":"Đồ trang sức là viên đất nung dùi lỗ, vỏ ốc mài thủng (Bài 5)."},
+  {"tl":1,"q":"Sách giáo khoa nêu các văn hóa thời đại đồ đồng: Phùng Nguyên, Đồng Đậu, Gò Mun, tiền Sa Huỳnh, Đồng Nai. Có tất cả bao nhiêu văn hóa? (ghi số)","d":"5","g":"Năm văn hóa: ba ở Bắc Bộ, một ở Trung Bộ, một ở Nam Bộ (Bài 6)."}]},
+
+{id:2, ten:"Văn Lang, Âu Lạc", moc:"TK VII TCN", khoang:"Khoảng thế kỉ VII TCN – năm 179 TCN", lop:"6", mau:"#b07a1e", hinh:"trong",
+ canh:[
+  {"moc":"Khoảng TK VII TCN","tieu":"Nhà nước Văn Lang ra đời","loi":"Khoảng thế kỉ bảy trước Công nguyên, nhà nước Văn Lang ra đời, đứng đầu là Hùng Vương, kinh đô ở Phong Châu, Phú Thọ ngày nay."},
+  {"moc":"Hùng Vương – Lạc hầu – Lạc tướng","tieu":"Bộ máy đơn giản","loi":"Giúp việc cho Hùng Vương có Lạc hầu, Lạc tướng; Lạc tướng đứng đầu các bộ. Bồ chính đứng đầu các chiềng, chạ."},
+  {"moc":"Đời sống","tieu":"Lúa nước, đúc đồng, trống đồng","loi":"Cư dân Văn Lang trồng lúa nước, biết đúc đồng, có tục nhuộm răng đen, ăn trầu; trong lễ hội vang lên tiếng khèn, tiếng trống đồng."},
+  {"moc":"Năm 208 TCN","tieu":"Nhà nước Âu Lạc","loi":"Năm 208 trước Công nguyên, Thục Phán lên ngôi, xưng là An Dương Vương, lập nước Âu Lạc, đóng đô ở Phong Khê (nay là Cổ Loa, Hà Nội), có thành Cổ Loa kiên cố."},
+  {"moc":"179 TCN","tieu":"Âu Lạc rơi vào tay Triệu Đà","loi":"Năm 179 trước Công nguyên, Triệu Đà chiếm được Âu Lạc."}],
+ chot:"Văn Lang ra đời khoảng thế kỉ VII TCN, Âu Lạc ra đời năm 208 TCN.",
+ chungcu:[
+  {"loai":"Hiện vật","ten":"Trống đồng trong lễ hội","mota":"Trong lễ hội, người Việt cổ nhảy múa, ca hát trong tiếng khèn, tiếng trống đồng. Cư dân có nghề đúc đồng, rèn sắt.","hinh":"images/cc-02-1-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 6, bài 14, không phải ảnh tư liệu."},
+  {"loai":"Tư liệu","ten":"Thành Cổ Loa","mota":"Âu Lạc có quân đội mạnh, vũ khí tốt, có thành Cổ Loa kiên cố, vững chắc; kinh đô ở Phong Khê (nay là Cổ Loa, Đông Anh, Hà Nội).","hinh":"images/cc-02-2-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 6, bài 14, không phải ảnh tư liệu."},
+  {"loai":"Sơ đồ","ten":"Bộ máy nhà nước Văn Lang","mota":"Đứng đầu là Hùng Vương; giúp việc có Lạc hầu, Lạc tướng; Lạc tướng đứng đầu các bộ; Bồ chính đứng đầu các chiềng, chạ.","hinh":"images/cc-02-3.jpg","nguon":"Hình minh họa, dựng lại theo mô tả trong SGK Lịch sử và Địa lí lớp 6, bài 14, không phải ảnh tư liệu."}],
+ nhanxet:[
+  {"t":"Văn Lang – Âu Lạc đã có nhà nước với bộ máy cai quản, và Âu Lạc có thành lũy kiên cố.","dung":true,"g":"Đúng. Sơ đồ bộ máy (chứng cứ 3) và thành Cổ Loa (chứng cứ 2) cho thấy điều đó."},
+  {"t":"Thời Văn Lang chưa có người đứng đầu nhà nước.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 3: đứng đầu là Hùng Vương."},
+  {"t":"Cư dân Văn Lang – Âu Lạc chưa biết đến đồ đồng.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 1: có tiếng trống đồng trong lễ hội và nghề đúc đồng."}],
+ que:{"ten":"Vùng đất Ninh Hải, Lục Hải thời Hùng Vương","doan":["Sách Đại Việt sử ký toàn thư chép rằng thời Hùng Vương nước ta chia thành 15 bộ, trong đó có bộ Ninh Hải và Lục Hải. Vùng trung tâm của hai bộ này chính là đất Quảng Ninh ngày nay.","Hai bộ ấy rộng hơn Quảng Ninh bây giờ, gồm thêm một phần Lạng Sơn, Bắc Ninh, Hải Phòng và một phần vùng Lưỡng Quảng.","Cuộc khai quật di chỉ Đầu Rằm cho thấy từ thời tiền sử đến thời sơ sử, vùng đất này phát triển liên tục, không đứt đoạn. Các di tích sơ sử tìm thấy ở Quảng Ninh khẳng định vào thời Hùng Vương, nơi đây đã là một phần của nhà nước Văn Lang."],"ghinho":"Ngay từ thời Văn Lang, quê em đã là một phần của đất nước.","nguon":[{"t":"Quảng Ninh","u":"https://vi.wikipedia.org/wiki/Quảng_Ninh"}],"hinh":"images/que-02-ai.jpg","hinhghi":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo thông tin trên Wikipedia, không phải ảnh tư liệu.","mota":"Sách Đại Việt sử ký toàn thư chép rằng thời Hùng Vương nước ta chia thành 15 bộ, trong đó có bộ Ninh Hải và Lục Hải. Vùng trung tâm của hai bộ này chính là đất Quảng Ninh ngày nay. Hai bộ ấy rộng hơn Quảng Ninh bây giờ, gồm thêm một phần Lạng Sơn, Bắc Ninh, Hải Phòng và một phần vùng Lưỡng Quảng. Cuộc khai quật di chỉ Đầu Rằm cho thấy từ thời tiền sử đến thời sơ sử, vùng đất này phát triển liên tục, không đứt đoạn. Các di tích sơ sử tìm thấy ở Quảng Ninh khẳng định vào thời Hùng Vương, nơi đây đã là một phần của nhà nước Văn Lang."},
+ hoi:[
+  {"lv":"B","q":"Người đứng đầu nhà nước Văn Lang là ai?","a":["Hùng Vương","An Dương Vương","Lạc tướng","Bồ chính"],"d":0,"g":"Bài 14: đứng đầu nhà nước là vua Hùng Vương."},
+  {"lv":"B","q":"Kinh đô của nhà nước Văn Lang ở đâu?","a":["Phong Châu (Phú Thọ)","Phong Khê (Cổ Loa)","Hoa Lư (Ninh Bình)","Phú Xuân (Huế)"],"d":0,"g":"Bài 14: kinh đô Văn Lang ở Phong Châu (Phú Thọ)."},
+  {"lv":"B","q":"Năm 208 TCN, Thục Phán lập ra nhà nước nào?","a":["Âu Lạc","Văn Lang","Vạn Xuân","Đại Cồ Việt"],"d":0,"g":"Bài 14: Thục Phán xưng là An Dương Vương, lập ra nhà nước Âu Lạc."},
+  {"lv":"B","q":"Thời Văn Lang, ai đứng đầu các chiềng, chạ?","a":["Bồ chính","Lạc hầu","Lạc tướng","Hùng Vương"],"d":0,"g":"Bài 14: Bồ chính (già làng) đứng đầu các chiềng, chạ."},
+  {"lv":"H","q":"Vì sao người Lạc Việt và Âu Việt suy tôn Thục Phán làm người lãnh đạo?","a":["Để cùng chống quân Tần đánh xuống phương Nam","Để chống quân Hán","Để dời đô về Phong Châu","Để mở rộng buôn bán"],"d":0,"g":"Bài 14: cuối thế kỉ III TCN, nhà Tần đem quân đánh xuống phương Nam; người Lạc Việt và Âu Việt cùng chống giặc, suy tôn Thục Phán."},
+  {"lv":"H","q":"Nghề chính của cư dân Văn Lang – Âu Lạc là gì?","a":["Nông nghiệp trồng lúa nước và các cây hoa màu","Buôn bán đường biển","Khai thác mỏ vàng","Chăn nuôi ngựa trên thảo nguyên"],"d":0,"g":"Bài 14: nghề chính là nông nghiệp trồng lúa nước và các cây hoa màu; có nghề đúc đồng, rèn sắt."},
+  {"lv":"V","q":"Một bạn vẽ tranh cư dân Văn Lang đi lại. Theo sách giáo khoa, phương tiện nào phù hợp nhất?","a":["Thuyền","Xe ngựa","Tàu chạy bằng hơi nước","Xe đạp"],"d":0,"g":"Bài 14: cư dân đi lại chủ yếu bằng thuyền."},
+  {"lv":"V","q":"Sắp xếp các sự kiện theo đúng trình tự thời gian.","a":["Văn Lang ra đời → Âu Lạc ra đời (208 TCN) → Triệu Đà chiếm Âu Lạc (179 TCN)","Triệu Đà chiếm Âu Lạc (179 TCN) → Âu Lạc ra đời (208 TCN) → Văn Lang ra đời","Âu Lạc ra đời (208 TCN) → Triệu Đà chiếm Âu Lạc (179 TCN) → Văn Lang ra đời","Âu Lạc ra đời (208 TCN) → Văn Lang ra đời → Triệu Đà chiếm Âu Lạc (179 TCN)"],"d":0,"g":"Văn Lang ra đời khoảng thế kỉ VII TCN, Âu Lạc năm 208 TCN, Triệu Đà chiếm Âu Lạc năm 179 TCN."},
+  {"ds":1,"q":"Đọc tư liệu: “Người Việt cổ thờ cúng tổ tiên, sùng bái tự nhiên; có tục xăm mình, nhuộm răng đen, ăn trầu, làm bánh chưng, bánh giầy.”","y":[["Nhuộm răng đen, ăn trầu là tục của người Việt cổ.",true],["Người Việt cổ thờ cúng tổ tiên.",true],["Người Việt cổ chưa có đời sống tinh thần.",false],["Làm bánh chưng, bánh giầy chỉ có từ thời nhà Nguyễn.",false]],"g":"Bài 14 nêu các tục này trong đời sống tinh thần của cư dân Văn Lang – Âu Lạc."},
+  {"tl":1,"q":"Triệu Đà chiếm được Âu Lạc vào năm nào trước Công nguyên? (ghi số)","d":"179","g":"Năm 179 TCN."}]},
+
+{id:3, ten:"Bắc thuộc và chống Bắc thuộc", moc:"938", khoang:"Năm 179 TCN – năm 938", lop:"6", mau:"#9b2c2c", hinh:"coc",
+ canh:[
+  {"moc":"Năm 40","tieu":"Hai Bà Trưng","loi":"Mùa xuân năm 40, Hai Bà Trưng dựng cờ khởi nghĩa, nhanh chóng làm chủ Mê Linh, hạ thành Cổ Loa; Trưng Trắc xưng vương, đóng đô ở Mê Linh."},
+  {"moc":"Năm 248","tieu":"Bà Triệu","loi":"Năm 248, Bà Triệu khởi nghĩa chống quân Ngô ở vùng núi Nưa, Thanh Hóa."},
+  {"moc":"Năm 542 – 544","tieu":"Lý Bí và nước Vạn Xuân","loi":"Năm 542, Lý Bí khởi nghĩa. Đầu năm 544, ông tự xưng là Lý Nam Đế, lập nước Vạn Xuân."},
+  {"moc":"Năm 938","tieu":"Bạch Đằng","loi":"Năm 938, Ngô Quyền cho cắm cọc lớn, vạt nhọn, đầu bịt sắt ở cửa sông Bạch Đằng. Khi nước triều rút, chiến thuyền Nam Hán va vào cọc, vỡ và chìm."}],
+ chot:"Năm 938, chiến thắng Bạch Đằng mở ra thời kì độc lập, tự chủ lâu dài của dân tộc.",
+ chungcu:[
+  {"loai":"Tư liệu","ten":"Chính sách cai trị","mota":"Chính quyền phương Bắc chia nước ta thành châu, quận, huyện; đặt tô thuế nặng nề, nắm độc quyền sắt và muối, bắt người Việt cống nạp nhiều sản vật quý.","hinh":"images/cc-03-1-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 6, bài 15, không phải ảnh tư liệu."},
+  {"loai":"Tư liệu","ten":"Các cuộc khởi nghĩa","mota":"Hai Bà Trưng (năm 40), Bà Triệu (năm 248), Lý Bí (năm 542), Mai Thúc Loan (năm 713), Phùng Hưng (năm 776).","hinh":"images/cc-03-2-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 6, bài 16, không phải ảnh tư liệu."},
+  {"loai":"Sơ đồ","ten":"Trận Bạch Đằng năm 938","mota":"Ngô Quyền cho cắm cọc lớn, vạt nhọn, đầu bịt sắt ở cửa sông Bạch Đằng, lợi dụng thủy triều lên xuống. Triều rút, chiến thuyền Nam Hán va vào cọc, vỡ và chìm.","hinh":"images/cc-03-3.jpg","nguon":"Hình minh họa, dựng lại theo mô tả trong SGK Lịch sử và Địa lí lớp 6, bài 18, không phải ảnh tư liệu."}],
+ nhanxet:[
+  {"t":"Dù bị cai trị hà khắc, người Việt liên tục đấu tranh và giành thắng lợi ở Bạch Đằng năm 938.","dung":true,"g":"Đúng. Chính sách cai trị (chứng cứ 1), các cuộc khởi nghĩa (chứng cứ 2) và trận Bạch Đằng (chứng cứ 3) cho thấy điều đó."},
+  {"t":"Ngô Quyền thắng chủ yếu nhờ có nhiều thuyền lớn hơn quân Nam Hán.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 3: Ngô Quyền dùng bãi cọc và lợi dụng thủy triều."},
+  {"t":"Thời Bắc thuộc chỉ có một cuộc khởi nghĩa.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 2: có nhiều cuộc khởi nghĩa nối tiếp nhau."}],
+ que:{"ten":"Sông Bạch Đằng, nơi Ngô Quyền phá quân Nam Hán","doan":["Sông Bạch Đằng ngày nay là ranh giới giữa Hải Phòng và Quảng Ninh. Đây là đường thủy thuận lợi nhất để đi từ miền nam Trung Quốc vào Thăng Long: thuyền vào cửa Nam Triệu, theo sông Kinh Thầy, sông Đuống rồi sông Hồng.","Năm 938, Ngô Quyền cho cắm cọc nhọn dưới lòng sông Bạch Đằng. Khi nước triều rút, thuyền giặc vướng cọc; quá nửa quân Nam Hán chết đuối, hoàng tử Lưu Hoằng Tháo tử trận.","Chiến thắng này chấm dứt hơn 1.000 năm Bắc thuộc. Thời kì đầu tự chủ, vùng Quảng Ninh được gọi là Lục Châu."],"ghinho":"Dòng sông chảy qua quê em đã chứng kiến trận đánh mở ra thời kì độc lập.","nguon":[{"t":"Sông Bạch Đằng","u":"https://vi.wikipedia.org/wiki/Sông_Bạch_Đằng"},{"t":"Trận Bạch Đằng (938)","u":"https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(938)"},{"t":"Quảng Ninh","u":"https://vi.wikipedia.org/wiki/Quảng_Ninh"}],"hinh":"images/que-03-ai.jpg","hinhghi":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo thông tin trên Wikipedia, không phải ảnh tư liệu.","mota":"Sông Bạch Đằng ngày nay là ranh giới giữa Hải Phòng và Quảng Ninh. Đây là đường thủy thuận lợi nhất để đi từ miền nam Trung Quốc vào Thăng Long: thuyền vào cửa Nam Triệu, theo sông Kinh Thầy, sông Đuống rồi sông Hồng. Năm 938, Ngô Quyền cho cắm cọc nhọn dưới lòng sông Bạch Đằng. Khi nước triều rút, thuyền giặc vướng cọc; quá nửa quân Nam Hán chết đuối, hoàng tử Lưu Hoằng Tháo tử trận. Chiến thắng này chấm dứt hơn 1.000 năm Bắc thuộc. Thời kì đầu tự chủ, vùng Quảng Ninh được gọi là Lục Châu."},
+ hoi:[
+  {"lv":"B","q":"Hai Bà Trưng dựng cờ khởi nghĩa vào năm nào?","a":["Mùa xuân năm 40","Năm 248","Năm 542","Năm 938"],"d":0,"g":"Bài 16: mùa xuân năm 40."},
+  {"lv":"B","q":"Năm 248, Bà Triệu khởi nghĩa từ căn cứ ở đâu?","a":["Núi Nưa (Triệu Sơn, Thanh Hóa)","Mê Linh","Hoa Lư","Cửa sông Tô Lịch"],"d":0,"g":"Bài 16: căn cứ ở núi Nưa (Triệu Sơn, Thanh Hóa)."},
+  {"lv":"B","q":"Đầu năm 544, Lý Bí lập nước gì?","a":["Vạn Xuân","Đại Việt","Đại Cồ Việt","Âu Lạc"],"d":0,"g":"Bài 16: Lý Bí tự xưng là Lý Nam Đế, lập nước Vạn Xuân."},
+  {"lv":"B","q":"Năm 938, ai chỉ huy quân thủy Nam Hán sang xâm lược?","a":["Hoằng Tháo","Tô Định","Hầu Nhân Bảo","Ô Mã Nhi"],"d":0,"g":"Bài 18: vua Nam Hán cử Hoằng Tháo chỉ huy quân thủy."},
+  {"lv":"H","q":"Chính quyền phương Bắc nắm độc quyền những mặt hàng nào?","a":["Sắt và muối","Lúa và gạo","Vải và lụa","Gỗ và đá"],"d":0,"g":"Bài 15: chúng nắm độc quyền sắt và muối."},
+  {"lv":"H","q":"Vì sao Ngô Quyền cho cắm cọc ở cửa sông Bạch Đằng?","a":["Để lợi dụng thủy triều, khiến thuyền giặc va vào cọc","Để làm cầu qua sông","Để đánh dấu biên giới","Để neo thuyền buôn"],"d":0,"g":"Bài 18: cọc đóng ngầm, lợi dụng thủy triều lên xuống; triều rút, thuyền giặc va vào cọc."},
+  {"lv":"V","q":"Chi tiết nào cho thấy người Việt vẫn giữ được bản sắc dù bị đô hộ?","a":["Vẫn nói tiếng mẹ đẻ, giữ tục xăm mình, ăn trầu, nhuộm răng đen","Theo hết phong tục của người Hán","Bỏ tiếng nói của mình","Nộp thuế sắt và muối"],"d":0,"g":"Bài 17: người Việt vẫn nói tiếng mẹ đẻ, giữ các tục xăm mình, ăn trầu, nhuộm răng đen."},
+  {"lv":"V","q":"Ý nghĩa của chiến thắng Bạch Đằng năm 938 là gì?","a":["Chấm dứt thời kì Bắc thuộc, mở ra thời kì độc lập, tự chủ lâu dài","Lập ra nhà nước Văn Lang","Dời đô về Thăng Long","Đánh tan quân Mông – Nguyên"],"d":0,"g":"Bài 18: chấm dứt thời kì Bắc thuộc, mở ra thời kì độc lập, tự chủ lâu dài của dân tộc."},
+  {"ds":1,"q":"Đọc tư liệu: “Mùa xuân năm 40, Trưng Trắc và Trưng Nhị dựng cờ khởi nghĩa; nghĩa quân nhanh chóng làm chủ Mê Linh, hạ thành Cổ Loa, đánh Luy Lâu. Trưng Trắc xưng vương, đóng đô ở Mê Linh.”","y":[["Khởi nghĩa Hai Bà Trưng nổ ra năm 40.",true],["Trưng Trắc xưng vương, đóng đô ở Mê Linh.",true],["Năm 40, Hai Bà Trưng khởi nghĩa chống quân Nam Hán.",false],["Kinh đô của Trưng Trắc ở Hoa Lư.",false]],"g":"Quân Nam Hán xâm lược năm 938; năm 42 là nhà Hán đem quân sang đàn áp Hai Bà Trưng. Kinh đô ở Mê Linh."},
+  {"tl":1,"q":"Ngô Quyền đánh tan quân Nam Hán trên sông Bạch Đằng vào năm nào? (ghi số)","d":"938","g":"Năm 938."}]},
+
+{id:4, ten:"Ngô, Đinh, Tiền Lê", moc:"968", khoang:"Năm 939 – năm 1009", lop:"7", mau:"#a0522d", hinh:"co",
+ canh:[
+  {"moc":"Năm 939","tieu":"Ngô Quyền xưng vương","loi":"Năm 939, Ngô Quyền xưng vương, chọn Cổ Loa làm kinh đô."},
+  {"moc":"Năm 965","tieu":"12 sứ quân","loi":"Năm 944, Ngô Quyền mất. Năm 965, nhà Ngô sụp đổ, đất nước lâm vào tình trạng cát cứ của 12 sứ quân."},
+  {"moc":"Năm 968","tieu":"Đinh Bộ Lĩnh thống nhất","loi":"Đinh Bộ Lĩnh dẹp yên các sứ quân; năm 968 lên ngôi hoàng đế, đặt tên nước là Đại Cồ Việt, đóng đô ở Hoa Lư."},
+  {"moc":"Năm 981","tieu":"Lê Hoàn đánh Tống","loi":"Triều thần suy tôn Lê Hoàn lên làm vua. Đầu năm 981, Lê Hoàn trực tiếp lãnh đạo kháng chiến; quân Tống thất bại nặng nề, phải rút quân."}],
+ chot:"Năm 968, nước ta mang quốc hiệu Đại Cồ Việt.",
+ chungcu:[
+  {"loai":"Hiện vật","ten":"Tiền Thái Bình hưng bảo","mota":"Nhà Đinh cho đúc tiền Thái Bình hưng bảo để lưu hành.","hinh":"images/cc-04-1.jpg","nguon":"Hình minh họa, dựng lại theo mô tả trong SGK Lịch sử và Địa lí lớp 7, bài 10, không phải ảnh tư liệu."},
+  {"loai":"Tư liệu","ten":"Quốc hiệu Đại Cồ Việt","mota":"Năm 968, Đinh Bộ Lĩnh lên ngôi hoàng đế (Đinh Tiên Hoàng), đặt tên nước là Đại Cồ Việt, đóng đô ở Hoa Lư (Ninh Bình).","hinh":"images/cc-04-2-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 7, bài 10, không phải ảnh tư liệu."},
+  {"loai":"Bản đồ","ten":"Kháng chiến chống Tống năm 981","mota":"Quân Tống do Hầu Nhân Bảo chỉ huy tiến theo hai đường: quân bộ theo đường Lạng Sơn, quân thủy theo sông Bạch Đằng. Trận chiến đấu ác liệt diễn ra ở Lục Đầu Giang, Bạch Đằng, Tây Kết.","hinh":"images/cc-04-3.jpg","nguon":"Hình minh họa, dựng lại theo mô tả trong SGK Lịch sử và Địa lí lớp 7, bài 10, không phải ảnh tư liệu."}],
+ nhanxet:[
+  {"t":"Sau khi giành độc lập, đất nước được thống nhất, và nền độc lập được giữ vững trước quân Tống.","dung":true,"g":"Đúng. Đinh Bộ Lĩnh thống nhất đất nước, đặt quốc hiệu (chứng cứ 2); năm 981, quân Tống thất bại (chứng cứ 3)."},
+  {"t":"Đinh Bộ Lĩnh đóng đô ở Thăng Long.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 2: kinh đô là Hoa Lư."},
+  {"t":"Năm 981, quân Tống chỉ tiến vào bằng đường thủy.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 3: quân Tống tiến theo cả đường thủy và đường bộ."}],
+ que:{"ten":"Cọc Bạch Đằng năm 981","doan":["Năm 981, quân Tống chia hai đường đánh Đại Cồ Việt. Theo Đại Việt sử ký toàn thư, quân bộ theo đường Lạng Sơn, quân thủy do Lưu Trừng chỉ huy tiến vào cửa sông Bạch Đằng. Một số nhà nghiên cứu gần đây cho rằng thủy quân Tống đi qua vùng biển ngoài khơi Quảng Ninh rồi vào sông Bạch Đằng, còn quân bộ đi qua Tiên Yên, Đông Triều.","Lê Đại Hành (Lê Hoàn) cho đắp chiến lũy, đặc biệt là chiến lũy Bình Lỗ, và cho cắm cọc nhọn trên sông Bạch Đằng cùng một số sông khác để chặn thủy quân Tống. Đến nay các nhà sử học vẫn chưa xác định chắc chắn Bình Lỗ ở đâu.","Như vậy, chỉ 43 năm sau Ngô Quyền, cửa sông Bạch Đằng ở vùng Quảng Ninh lại là phòng tuyến chặn giặc từ phía biển."],"ghinho":"Bạch Đằng là phòng tuyến trên sông được ông cha ta dùng nhiều lần để giữ nước.","nguon":[{"t":"Chiến tranh Tống–Việt lần thứ nhất","u":"https://vi.wikipedia.org/wiki/Chiến_tranh_Tống–Việt_lần_thứ_nhất"},{"t":"Sông Bạch Đằng","u":"https://vi.wikipedia.org/wiki/Sông_Bạch_Đằng"}],"hinh":"images/que-04-ai.jpg","hinhghi":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo thông tin trên Wikipedia, không phải ảnh tư liệu.","mota":"Năm 981, quân Tống chia hai đường đánh Đại Cồ Việt. Theo Đại Việt sử ký toàn thư, quân bộ theo đường Lạng Sơn, quân thủy do Lưu Trừng chỉ huy tiến vào cửa sông Bạch Đằng. Một số nhà nghiên cứu gần đây cho rằng thủy quân Tống đi qua vùng biển ngoài khơi Quảng Ninh rồi vào sông Bạch Đằng, còn quân bộ đi qua Tiên Yên, Đông Triều. Lê Đại Hành (Lê Hoàn) cho đắp chiến lũy, đặc biệt là chiến lũy Bình Lỗ, và cho cắm cọc nhọn trên sông Bạch Đằng cùng một số sông khác để chặn thủy quân Tống. Đến nay các nhà sử học vẫn chưa xác định chắc chắn Bình Lỗ ở đâu. Như vậy, chỉ 43 năm sau Ngô Quyền, cửa sông Bạch Đằng ở vùng Quảng Ninh lại là phòng tuyến chặn giặc từ phía biển."},
+ hoi:[
+  {"lv":"B","q":"Năm 939, Ngô Quyền chọn nơi nào làm kinh đô?","a":["Cổ Loa","Hoa Lư","Thăng Long","Mê Linh"],"d":0,"g":"Bài 9: Ngô Quyền xưng vương, chọn Cổ Loa làm kinh đô."},
+  {"lv":"B","q":"Năm 965, đất nước lâm vào tình trạng gì?","a":["Cát cứ của 12 sứ quân","Bị quân Minh đô hộ","Chia thành Đàng Trong, Đàng Ngoài","Xung đột Nam – Bắc triều"],"d":0,"g":"Bài 9: năm 965, nhà Ngô sụp đổ, đất nước lâm vào tình trạng cát cứ của 12 sứ quân."},
+  {"lv":"B","q":"Năm 968, Đinh Bộ Lĩnh đặt tên nước là gì?","a":["Đại Cồ Việt","Đại Việt","Vạn Xuân","Đại Ngu"],"d":0,"g":"Bài 10: tên nước là Đại Cồ Việt."},
+  {"lv":"B","q":"Năm 981, quân Tống xâm lược do ai chỉ huy?","a":["Hầu Nhân Bảo","Hoằng Tháo","Quách Quỳ","Liễu Thăng"],"d":0,"g":"Bài 10: quân Tống do Hầu Nhân Bảo chỉ huy."},
+  {"lv":"H","q":"Đinh Bộ Lĩnh dẹp yên các sứ quân bằng cách nào?","a":["Bằng biện pháp vừa mềm dẻo, vừa cứng rắn","Nhờ quân Tống giúp đỡ","Chỉ bằng thư từ","Chia đất nước cho các sứ quân"],"d":0,"g":"Bài 9: bằng biện pháp vừa mềm dẻo vừa cứng rắn, ông lần lượt dẹp yên các sứ quân."},
+  {"lv":"H","q":"Vì sao triều thần suy tôn Lê Hoàn lên làm vua?","a":["Để lãnh đạo kháng chiến chống quân Tống","Để dời đô về Thăng Long","Để chống quân Mông – Nguyên","Để dẹp loạn 12 sứ quân"],"d":0,"g":"Bài 10: cuối năm 979, vua còn nhỏ, nhà Tống chuẩn bị xâm lược; triều thần suy tôn Lê Hoàn lên làm vua để lãnh đạo kháng chiến."},
+  {"lv":"V","q":"Kết quả của cuộc kháng chiến chống Tống năm 981 là gì?","a":["Quân Tống thất bại, nền độc lập được giữ vững","Quân Tống chiếm được Hoa Lư","Đất nước rơi vào loạn 12 sứ quân","Nhà Tiền Lê sụp đổ"],"d":0,"g":"Bài 10: quân Tống thất bại nặng nề, phải rút quân; nền độc lập được giữ vững."},
+  {"lv":"V","q":"Sắp xếp các sự kiện theo đúng trình tự thời gian.","a":["Ngô Quyền xưng vương → Loạn 12 sứ quân → Đinh Bộ Lĩnh lên ngôi hoàng đế → Kháng chiến chống Tống","Kháng chiến chống Tống → Đinh Bộ Lĩnh lên ngôi hoàng đế → Loạn 12 sứ quân → Ngô Quyền xưng vương","Đinh Bộ Lĩnh lên ngôi hoàng đế → Ngô Quyền xưng vương → Loạn 12 sứ quân → Kháng chiến chống Tống","Ngô Quyền xưng vương → Đinh Bộ Lĩnh lên ngôi hoàng đế → Loạn 12 sứ quân → Kháng chiến chống Tống"],"d":0,"g":"Năm 939, năm 965, năm 968, năm 981."},
+  {"ds":1,"q":"Đọc tư liệu: “Năm 1002, nhà Tiền Lê đổi 10 đạo thành lộ, phủ, châu và ban hành luật lệnh.”","y":[["Nhà Tiền Lê đổi 10 đạo thành lộ, phủ, châu.",true],["Nhà Tiền Lê ban hành luật lệnh.",true],["Việc này diễn ra dưới thời nhà Lý.",false],["Năm 1002, đất nước đang trong loạn 12 sứ quân.",false]],"g":"Năm 1002 thuộc thời Tiền Lê; loạn 12 sứ quân diễn ra năm 965."},
+  {"tl":1,"q":"Đinh Bộ Lĩnh lên ngôi hoàng đế vào năm nào? (ghi số)","d":"968","g":"Năm 968."}]},
+
+{id:5, ten:"Thời Lý", moc:"1010", khoang:"Năm 1009 – năm 1225", lop:"7", mau:"#b8860b", hinh:"rong",
+ canh:[
+  {"moc":"Năm 1009","tieu":"Nhà Lý thành lập","loi":"Năm 1009, các tăng sư và đại thần tôn Lý Công Uẩn lên ngôi; nhà Lý thành lập."},
+  {"moc":"Năm 1010","tieu":"Dời đô ra Thăng Long","loi":"Năm 1010, Lý Công Uẩn dời đô từ Hoa Lư về Đại La và đổi tên là Thăng Long."},
+  {"moc":"Năm 1054","tieu":"Quốc hiệu Đại Việt","loi":"Năm 1054, nhà Lý đổi tên nước là Đại Việt."},
+  {"moc":"1075 – 1077","tieu":"Lý Thường Kiệt chống Tống","loi":"Lý Thường Kiệt chỉ huy kháng chiến chống Tống, xây dựng phòng tuyến ở bờ nam sông Như Nguyệt; năm 1077, quân Tống phải rút về nước."},
+  {"moc":"Năm 1070, 1076","tieu":"Văn Miếu, Quốc Tử Giám","loi":"Năm 1070 nhà Lý lập Văn Miếu, năm 1075 mở khoa thi đầu tiên, năm 1076 lập Quốc Tử Giám."}],
+ chot:"Năm 1010, Thăng Long trở thành kinh đô; năm 1054, nước ta mang tên Đại Việt.",
+ chungcu:[
+  {"loai":"Tư liệu","ten":"Chiếu dời đô","mota":"Sách giáo khoa in một đoạn Chiếu dời đô viết bằng chữ Hán và bản dịch. Năm 1010, Lý Công Uẩn dời đô từ Hoa Lư về Đại La, đổi tên là Thăng Long.","hinh":"images/cc-05-1-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 7, bài 11, không phải ảnh tư liệu."},
+  {"loai":"Tư liệu","ten":"Văn Miếu, Quốc Tử Giám","mota":"Năm 1070 nhà Lý dựng Văn Miếu; năm 1075 mở khoa thi đầu tiên để tuyển chọn quan lại; năm 1076 lập Quốc Tử Giám.","hinh":"images/cc-05-2-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 7, bài 11, không phải ảnh tư liệu."},
+  {"loai":"Bản đồ","ten":"Phòng tuyến sông Như Nguyệt","mota":"Lý Thường Kiệt xây dựng phòng tuyến kiên cố ở bờ nam sông Như Nguyệt. Năm 1077, quân Tống nhiều lần vượt sông đều bị đẩy lùi.","hinh":"images/cc-05-3.jpg","nguon":"Hình minh họa, dựng lại theo mô tả trong SGK Lịch sử và Địa lí lớp 7, bài 12, không phải ảnh tư liệu."}],
+ nhanxet:[
+  {"t":"Thời Lý, đất nước được xây dựng trên nhiều mặt và giữ vững độc lập trước quân Tống.","dung":true,"g":"Đúng. Dời đô (chứng cứ 1), mở mang học tập, thi cử (chứng cứ 2) và phòng tuyến Như Nguyệt (chứng cứ 3) cho thấy điều đó."},
+  {"t":"Nhà Lý không quan tâm đến việc học và thi cử.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 2: nhà Lý dựng Văn Miếu, mở khoa thi, lập Quốc Tử Giám."},
+  {"t":"Năm 1077, quân Tống vượt được sông Như Nguyệt và chiếm Thăng Long.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 3: quân Tống nhiều lần vượt sông đều bị đẩy lùi."}],
+ que:{"ten":"Thương cảng Vân Đồn ra đời năm 1149","doan":["Thời Lý, vùng Quảng Ninh gọi là phủ Hải Đông. Năm 1023, nhà Lý đổi trấn Triều Dương thành châu Vĩnh An, xác định biên giới đông bắc của Đại Việt.","Năm 1149, thuyền buôn ba nước Trảo Oa, Xiêm La, Lộ Lạc (nay là Indonesia, Thái Lan) vào Hải Đông xin ở lại buôn bán. Vua Lý Anh Tông cho lập trang ở hải đảo, gọi là Vân Đồn. Đó là khởi đầu của thương cảng Vân Đồn.","Hàng hóa trao đổi gồm trầm hương, ngọc trai, nước mắm, ngà voi, vỏ quế, vàng, bạc, đồng; hàng nhập là gấm vóc. Thuyền nước ngoài phải neo ở Vân Đồn, không được vào sâu trong nội địa; việc buôn bán với nước ngoài do nhà nước đảm trách."],"ghinho":"Vân Đồn là thương cảng mở cửa giao thương với nước ngoài sớm nhất của Đại Việt.","nguon":[{"t":"Thương cảng Vân Đồn","u":"https://vi.wikipedia.org/wiki/Thương_cảng_Vân_Đồn"},{"t":"Quảng Ninh","u":"https://vi.wikipedia.org/wiki/Quảng_Ninh"}],"hinh":"images/que-05-ai.jpg","hinhghi":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo thông tin trên Wikipedia, không phải ảnh tư liệu.","mota":"Thời Lý, vùng Quảng Ninh gọi là phủ Hải Đông. Năm 1023, nhà Lý đổi trấn Triều Dương thành châu Vĩnh An, xác định biên giới đông bắc của Đại Việt. Năm 1149, thuyền buôn ba nước Trảo Oa, Xiêm La, Lộ Lạc (nay là Indonesia, Thái Lan) vào Hải Đông xin ở lại buôn bán. Vua Lý Anh Tông cho lập trang ở hải đảo, gọi là Vân Đồn. Đó là khởi đầu của thương cảng Vân Đồn. Hàng hóa trao đổi gồm trầm hương, ngọc trai, nước mắm, ngà voi, vỏ quế, vàng, bạc, đồng; hàng nhập là gấm vóc. Thuyền nước ngoài phải neo ở Vân Đồn, không được vào sâu trong nội địa; việc buôn bán với nước ngoài do nhà nước đảm trách."},
+ hoi:[
+  {"lv":"B","q":"Năm 1009, ai được các tăng sư và đại thần tôn lên ngôi?","a":["Lý Công Uẩn","Lý Thường Kiệt","Lê Hoàn","Lê Long Đĩnh"],"d":0,"g":"Bài 11: các tăng sư và đại thần tôn Lý Công Uẩn lên ngôi; nhà Lý thành lập."},
+  {"lv":"B","q":"Năm 1010, kinh đô được dời từ đâu về Đại La?","a":["Hoa Lư","Cổ Loa","Phong Châu","Tây Đô"],"d":0,"g":"Bài 11: dời đô từ Hoa Lư về Đại La, đổi tên là Thăng Long."},
+  {"lv":"B","q":"Năm 1054, nhà Lý đổi tên nước là gì?","a":["Đại Việt","Đại Cồ Việt","Đại Ngu","Vạn Xuân"],"d":0,"g":"Bài 11: năm 1054, tên nước là Đại Việt."},
+  {"lv":"B","q":"Năm 1042, nhà Lý ban hành bộ luật thành văn đầu tiên có tên là gì?","a":["Hình thư","Quốc triều hình luật","Binh thư yếu lược","Đại Việt sử kí"],"d":0,"g":"Bài 11: bộ luật thành văn đầu tiên là Hình thư."},
+  {"lv":"H","q":"Tháng 10/1075, Lý Thường Kiệt đem quân tiến vào đất Tống theo chủ trương nào?","a":["Tiến công trước để tự vệ","Vườn không nhà trống","Tạm hòa để củng cố lực lượng","Lui quân về Vạn Kiếp"],"d":0,"g":"Bài 12: theo chủ trương “tiến công trước để tự vệ”; quân ta hạ thành Ung Châu rồi rút về."},
+  {"lv":"H","q":"Năm 1075, nhà Lý mở khoa thi đầu tiên nhằm mục đích gì?","a":["Tuyển chọn quan lại","Chọn người đi sứ","Chọn tướng đánh giặc","Chọn người đúc tiền"],"d":0,"g":"Bài 11: khoa thi đầu tiên để tuyển chọn quan lại."},
+  {"lv":"V","q":"Sau khi quân Tống bị đẩy lùi ở sông Như Nguyệt, Lý Thường Kiệt đã làm gì để kết thúc chiến tranh?","a":["Chủ động đề nghị giảng hòa","Đem quân đánh sang kinh đô nhà Tống","Dời đô về Hoa Lư","Cắt đất cho nhà Tống"],"d":0,"g":"Bài 12: Lý Thường Kiệt chủ động đề nghị giảng hòa; quân Tống rút về nước."},
+  {"lv":"V","q":"Sắp xếp các sự kiện thời Lý theo đúng trình tự thời gian.","a":["Dời đô ra Thăng Long → Đổi tên nước là Đại Việt → Dựng Văn Miếu → Kháng chiến ở sông Như Nguyệt","Kháng chiến ở sông Như Nguyệt → Dựng Văn Miếu → Đổi tên nước là Đại Việt → Dời đô ra Thăng Long","Dựng Văn Miếu → Dời đô ra Thăng Long → Đổi tên nước là Đại Việt → Kháng chiến ở sông Như Nguyệt","Dời đô ra Thăng Long → Dựng Văn Miếu → Đổi tên nước là Đại Việt → Kháng chiến ở sông Như Nguyệt"],"d":0,"g":"Năm 1010, năm 1054, năm 1070, năm 1077."},
+  {"ds":1,"q":"Đọc tư liệu: “Năm 1010, Lý Công Uẩn dời đô từ Hoa Lư về Đại La và đổi tên là Thăng Long.”","y":[["Người dời đô là Lý Công Uẩn.",true],["Đại La được đổi tên là Thăng Long.",true],["Trước năm 1010, kinh đô ở Cổ Loa.",false],["Việc dời đô diễn ra năm 1054.",false]],"g":"Kinh đô trước đó là Hoa Lư; năm 1054 là năm đổi tên nước là Đại Việt."},
+  {"tl":1,"q":"Nhà Lý đổi tên nước là Đại Việt vào năm nào? (ghi số)","d":"1054","g":"Năm 1054."}]},
+
+{id:6, ten:"Thời Trần, Hồ", moc:"1288", khoang:"Năm 1226 – năm 1407", lop:"7", mau:"#7b2d26", hinh:"coc",
+ canh:[
+  {"moc":"Năm 1226","tieu":"Nhà Trần thành lập","loi":"Tháng 1 năm 1226, Lý Chiêu Hoàng nhường ngôi cho Trần Cảnh; nhà Trần thành lập."},
+  {"moc":"1258, 1285, 1288","tieu":"Ba lần kháng chiến chống Mông – Nguyên","loi":"Nhà Trần ba lần kháng chiến chống quân xâm lược Mông – Nguyên: năm 1258, năm 1285 và năm 1287 – 1288."},
+  {"moc":"Năm 1288","tieu":"Bạch Đằng năm 1288","loi":"Tháng 4 năm 1288, đoàn thuyền của Ô Mã Nhi lọt vào trận địa bãi cọc trên sông Bạch Đằng do quân Trần bố trí; Ô Mã Nhi bị bắt sống."},
+  {"moc":"Yên Tử","tieu":"Thiền phái Trúc Lâm","loi":"Thiền phái Trúc Lâm Yên Tử ra đời do Trần Nhân Tông sáng lập."},
+  {"moc":"Năm 1400","tieu":"Nhà Hồ và cải cách","loi":"Năm 1400, Hồ Quý Ly lập nhà Hồ, đặt tên nước là Đại Ngu, tiến hành nhiều cải cách. Năm 1407, cuộc kháng chiến chống quân Minh thất bại."}],
+ chot:"Ba lần kháng chiến chống quân Mông – Nguyên của nhà Trần đều giành thắng lợi.",
+ chungcu:[
+  {"loai":"Tư liệu","ten":"Hịch tướng sĩ","mota":"Năm 1285, hơn 50 vạn quân Nguyên xâm lược. Nhà Trần mở Hội nghị Bình Than và Hội nghị Diên Hồng; Trần Quốc Tuấn soạn Hịch tướng sĩ.","hinh":"images/cc-06-1-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 7, bài 14, không phải ảnh tư liệu."},
+  {"loai":"Bản đồ","ten":"Bạch Đằng năm 1288","mota":"Tháng 4/1288, đoàn thuyền của Ô Mã Nhi lọt vào trận địa bãi cọc trên sông Bạch Đằng do quân Trần bố trí; Ô Mã Nhi bị bắt sống.","hinh":"images/cc-06-2.jpg","nguon":"Hình minh họa, dựng lại theo mô tả trong SGK Lịch sử và Địa lí lớp 7, bài 14, không phải ảnh tư liệu."},
+  {"loai":"Tư liệu","ten":"Nhà Hồ","mota":"Năm 1400, Hồ Quý Ly lập nhà Hồ, đặt tên nước là Đại Ngu, thực hiện nhiều cải cách. Tháng 6/1407, kháng chiến chống quân Minh thất bại vì nhà Hồ không huy động được sức dân.","hinh":"images/cc-06-3-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 7, bài 15, không phải ảnh tư liệu."}],
+ nhanxet:[
+  {"t":"Nhà Trần ba lần thắng Mông – Nguyên nhờ sự đoàn kết của quân dân và kế sách đúng đắn; nhà Hồ thất bại vì không huy động được sức dân.","dung":true,"g":"Đúng. Hội nghị Diên Hồng, Hịch tướng sĩ (chứng cứ 1), trận Bạch Đằng 1288 (chứng cứ 2) và sự thất bại của nhà Hồ (chứng cứ 3) cho thấy điều đó."},
+  {"t":"Nhà Hồ thất bại vì không có quân đội.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 3: nguyên nhân là nhà Hồ không huy động được sức dân."},
+  {"t":"Năm 1288, trận địa bãi cọc trên sông Bạch Đằng là của quân Nguyên.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 2: bãi cọc do quân Trần bố trí."}],
+ que:{"ten":"Vân Đồn, Bạch Đằng và Yên Tử thời Trần","doan":["Khoảng năm 1242, nhà Trần nâng Hải Đông lên thành lộ, cuối thế kỷ XIV đổi gọi là An Bang. Vân Đồn trở thành thương cảng lớn nhất Đại Việt. Nhân Huệ vương Trần Khánh Dư trấn giữ nơi đây; tháng 12 năm 1287, ông đánh tan đoàn thuyền chở lương thực của quân Nguyên do Trương Văn Hổ chỉ huy, góp phần xoay chuyển cuộc kháng chiến.","Năm 1288, Trần Hưng Đạo cho đẽo nhọn gỗ lim, gỗ táu cắm xuống lòng sông Bạch Đằng. Ở Quảng Yên còn ba bãi cọc: Yên Giang (phát hiện năm 1953, dài khoảng 120 m, rộng khoảng 20 m, cọc dài 2,6 đến 2,8 m), đồng Vạn Muối và đồng Má Ngựa. Ngày 27/9/2012, Khu di tích lịch sử Bạch Đằng được xếp hạng di tích quốc gia đặc biệt.","Năm 1299, Thái thượng hoàng Trần Nhân Tông lên núi Yên Tử (đỉnh cao 1.068 m) tu hành, lập Thiền phái Trúc Lâm. Đông Triều là đất tổ họ Trần, nơi có Thái miếu và lăng mộ các vua Trần. Năm 2025, quần thể Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc được UNESCO công nhận là di sản thế giới."],"ghinho":"Thời Trần, quê em vừa là cửa ngõ buôn bán, vừa là chiến trường giữ nước, vừa là trung tâm Phật giáo.","nguon":[{"t":"Thương cảng Vân Đồn","u":"https://vi.wikipedia.org/wiki/Thương_cảng_Vân_Đồn"},{"t":"Trần Khánh Dư","u":"https://vi.wikipedia.org/wiki/Trần_Khánh_Dư"},{"t":"Trận Bạch Đằng (1288)","u":"https://vi.wikipedia.org/wiki/Trận_Bạch_Đằng_(1288)"},{"t":"Khu di tích lịch sử Bạch Đằng","u":"https://vi.wikipedia.org/wiki/Khu_di_tích_lịch_sử_Bạch_Đằng"},{"t":"Yên Tử","u":"https://vi.wikipedia.org/wiki/Yên_Tử"},{"t":"Khu di tích nhà Trần tại Đông Triều","u":"https://vi.wikipedia.org/wiki/Khu_di_tích_nhà_Trần_tại_Đông_Triều"}],"hinh":"images/que-06-ai.jpg","hinhghi":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo thông tin trên Wikipedia, không phải ảnh tư liệu.","mota":"Khoảng năm 1242, nhà Trần nâng Hải Đông lên thành lộ, cuối thế kỷ XIV đổi gọi là An Bang. Vân Đồn trở thành thương cảng lớn nhất Đại Việt. Nhân Huệ vương Trần Khánh Dư trấn giữ nơi đây; tháng 12 năm 1287, ông đánh tan đoàn thuyền chở lương thực của quân Nguyên do Trương Văn Hổ chỉ huy, góp phần xoay chuyển cuộc kháng chiến. Năm 1288, Trần Hưng Đạo cho đẽo nhọn gỗ lim, gỗ táu cắm xuống lòng sông Bạch Đằng. Ở Quảng Yên còn ba bãi cọc: Yên Giang (phát hiện năm 1953, dài khoảng 120 m, rộng khoảng 20 m, cọc dài 2,6 đến 2,8 m), đồng Vạn Muối và đồng Má Ngựa. Ngày 27/9/2012, Khu di tích lịch sử Bạch Đằng được xếp hạng di tích quốc gia đặc biệt. Năm 1299, Thái thượng hoàng Trần Nhân Tông lên núi Yên Tử (đỉnh cao 1.068 m) tu hành, lập Thiền phái Trúc Lâm. Đông Triều là đất tổ họ Trần, nơi có Thái miếu và lăng mộ các vua Trần. Năm 2025, quần thể Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc được UNESCO công nhận là di sản thế giới."},
+ hoi:[
+  {"lv":"B","q":"Tháng 1/1226, Lý Chiêu Hoàng nhường ngôi cho ai?","a":["Trần Cảnh","Trần Quốc Tuấn","Trần Nhân Tông","Hồ Quý Ly"],"d":0,"g":"Bài 13: Lý Chiêu Hoàng nhường ngôi cho chồng là Trần Cảnh; nhà Trần thành lập."},
+  {"lv":"B","q":"Ai sáng lập Thiền phái Trúc Lâm Yên Tử?","a":["Trần Nhân Tông","Trần Quốc Tuấn","Lý Công Uẩn","Hồ Quý Ly"],"d":0,"g":"Bài 13: Thiền phái Trúc Lâm Yên Tử do Trần Nhân Tông sáng lập."},
+  {"lv":"B","q":"Ai soạn Hịch tướng sĩ?","a":["Trần Quốc Tuấn","Trần Khánh Dư","Lê Văn Hưu","Trần Nhân Tông"],"d":0,"g":"Bài 14: Trần Quốc Tuấn soạn Hịch tướng sĩ."},
+  {"lv":"B","q":"Năm 1400, Hồ Quý Ly đặt tên nước là gì?","a":["Đại Ngu","Đại Việt","Đại Cồ Việt","Vạn Xuân"],"d":0,"g":"Bài 15: Hồ Quý Ly lập nhà Hồ, đặt tên nước là Đại Ngu."},
+  {"lv":"H","q":"Năm 1258, trước quân Mông Cổ, nhà Trần thực hiện kế sách gì?","a":["Vườn không nhà trống","Tiến công trước để tự vệ","Tạm hòa với giặc","Lập phòng tuyến sông Như Nguyệt"],"d":0,"g":"Bài 14: nhà Trần thực hiện “vườn không nhà trống”, rồi phản công ở Đông Bộ Đầu."},
+  {"lv":"H","q":"Nhà Trần mở Hội nghị Bình Than và Hội nghị Diên Hồng trong cuộc kháng chiến năm nào?","a":["Năm 1285","Năm 1258","Năm 1288","Năm 1407"],"d":0,"g":"Bài 14: cuộc kháng chiến năm 1285."},
+  {"lv":"V","q":"Theo sách giáo khoa, đâu là nguyên nhân thắng lợi của ba lần kháng chiến chống Mông – Nguyên?","a":["Lòng yêu nước, đoàn kết của quân dân, kế sách đúng đắn, sự chỉ huy tài giỏi","Nhờ quân Minh giúp đỡ","Nhờ quân giặc tự rút về","Nhờ có thành Tây Đô kiên cố"],"d":0,"g":"Bài 14: lòng yêu nước, đoàn kết của quân dân; kế sách đúng đắn; sự chỉ huy tài giỏi của các vua Trần và các tướng Trần Thủ Độ, Trần Quốc Tuấn, Trần Quang Khải."},
+  {"lv":"V","q":"Vì sao cuộc kháng chiến chống quân Minh của nhà Hồ thất bại?","a":["Nhà Hồ không huy động được sức dân","Nhà Hồ không có quân đội","Nhà Hồ đầu hàng ngay từ đầu","Nhà Hồ được nhà Trần giúp sức"],"d":0,"g":"Bài 15: kháng chiến thất bại vì nhà Hồ không huy động được sức dân."},
+  {"ds":1,"q":"Đọc tư liệu: “Năm 1287 – 1288, Thoát Hoan chỉ huy khoảng 50 vạn quân. Trần Khánh Dư đánh đoàn thuyền lương ở Vân Đồn. Tháng 4/1288, đoàn thuyền của Ô Mã Nhi lọt vào trận địa bãi cọc trên sông Bạch Đằng do quân Trần bố trí.”","y":[["Trần Khánh Dư đánh đoàn thuyền lương của giặc ở Vân Đồn.",true],["Bãi cọc trên sông Bạch Đằng năm 1288 do quân Trần bố trí.",true],["Quân xâm lược năm 1288 là quân Minh.",false],["Ô Mã Nhi chạy thoát về nước.",false]],"g":"Năm 1288 là quân Nguyên; Ô Mã Nhi bị bắt sống (Bài 14)."},
+  {"tl":1,"q":"Ô Mã Nhi bị bắt sống trên sông Bạch Đằng vào năm nào? (ghi số)","d":"1288","g":"Tháng 4/1288."}]},
+
+{id:7, ten:"Lam Sơn và Lê sơ", moc:"1428", khoang:"Năm 1418 – năm 1527", lop:"7", mau:"#2f6b3a", hinh:"kiem",
+ canh:[
+  {"moc":"Năm 1418","tieu":"Khởi nghĩa Lam Sơn","loi":"Đầu năm 1418, Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn (Thanh Hóa), tự xưng là Bình Định Vương."},
+  {"moc":"Nguyễn Trãi","tieu":"Quân sư của Lê Lợi","loi":"Nguyễn Trãi trở thành quân sư của Lê Lợi."},
+  {"moc":"Năm 1427","tieu":"Chi Lăng – Xương Giang","loi":"Tháng 10 năm 1427, nghĩa quân giành thắng lợi quyết định ở Chi Lăng và Xương Giang. Tháng 1 năm 1428, quân Minh rút hết về nước."},
+  {"moc":"Năm 1428","tieu":"Nhà Lê sơ","loi":"Năm 1428, Lê Lợi lên ngôi hoàng đế, lập nhà Lê sơ, khôi phục quốc hiệu Đại Việt. Bình Ngô đại cáo là tác phẩm của Nguyễn Trãi."},
+  {"moc":"Thời Lê Thánh Tông","tieu":"Lê Thánh Tông","loi":"Bộ máy nhà nước từng bước hoàn chỉnh dưới thời vua Lê Thánh Tông; nhà Lê sơ ban hành bộ Quốc triều hình luật."}],
+ chot:"Khởi nghĩa Lam Sơn chấm dứt hơn 20 năm đô hộ của nhà Minh.",
+ chungcu:[
+  {"loai":"Tư liệu","ten":"Hội thề Lũng Nhai","mota":"Năm 1416, Lê Lợi cùng 18 hào kiệt tổ chức Hội thề ở Lũng Nhai (Thanh Hóa). Đầu năm 1418, ông dựng cờ khởi nghĩa ở Lam Sơn, tự xưng là Bình Định Vương.","hinh":"images/cc-07-1-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 7, bài 16, không phải ảnh tư liệu."},
+  {"loai":"Bản đồ","ten":"Chi Lăng – Xương Giang","mota":"Tháng 10/1427, Liễu Thăng, Mộc Thạnh chỉ huy 15 vạn viện binh sang; nghĩa quân giành thắng lợi quyết định ở Chi Lăng (Lạng Sơn) và Xương Giang (Bắc Giang).","hinh":"images/cc-07-2.jpg","nguon":"Hình minh họa, dựng lại theo mô tả trong SGK Lịch sử và Địa lí lớp 7, bài 16, không phải ảnh tư liệu."},
+  {"loai":"Tư liệu","ten":"Quốc triều hình luật","mota":"Nhà Lê sơ ban hành bộ Quốc triều hình luật. Bộ máy nhà nước được xây dựng và từng bước hoàn chỉnh dưới thời vua Lê Thánh Tông.","hinh":"images/cc-07-3-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 7, bài 17, không phải ảnh tư liệu."}],
+ nhanxet:[
+  {"t":"Khởi nghĩa Lam Sơn thắng lợi, khôi phục nền độc lập; nhà Lê sơ tiếp tục xây dựng bộ máy nhà nước và luật pháp.","dung":true,"g":"Đúng. Khởi nghĩa từ Lam Sơn (chứng cứ 1), thắng lợi quyết định năm 1427 (chứng cứ 2), Quốc triều hình luật (chứng cứ 3)."},
+  {"t":"Năm 1427, quân Minh thắng ở Chi Lăng và Xương Giang.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 2: nghĩa quân giành thắng lợi quyết định."},
+  {"t":"Nhà Lê sơ không ban hành bộ luật nào.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 3: nhà Lê sơ ban hành Quốc triều hình luật."}],
+ que:{"ten":"Núi Bài Thơ và bài thơ của vua Lê Thánh Tông","doan":["Thời Lê sơ, vùng Quảng Ninh gọi là lộ An Bang. Năm 1468, vua Lê Thánh Tông đi tuần vùng biển đông bắc và cho khắc một bài thơ chữ Hán lên vách núi bên bờ vịnh Hạ Long.","Năm 1729, chúa Trịnh Cương cũng khắc thơ ở đây. Từ đó ngọn núi có tên là núi Bài Thơ, nay ở phường Hồng Gai, đỉnh cao 168 m, một nửa chân núi nằm dưới nước.","Cũng thời Lê sơ, triều đình ban hành bộ Quốc triều hình luật với nhiều quy định khắt khe về buôn bán với nước ngoài, nên thương cảng Vân Đồn kém sầm uất hơn thời Lý, Trần."],"ghinho":"Vua Lê Thánh Tông đã để lại dấu tích ngay giữa thành phố Hạ Long.","nguon":[{"t":"Núi Bài Thơ","u":"https://vi.wikipedia.org/wiki/Núi_Bài_Thơ"},{"t":"Thương cảng Vân Đồn","u":"https://vi.wikipedia.org/wiki/Thương_cảng_Vân_Đồn"},{"t":"Quảng Ninh","u":"https://vi.wikipedia.org/wiki/Quảng_Ninh"}],"hinh":"images/que-07-ai.jpg","hinhghi":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo thông tin trên Wikipedia, không phải ảnh tư liệu.","mota":"Thời Lê sơ, vùng Quảng Ninh gọi là lộ An Bang. Năm 1468, vua Lê Thánh Tông đi tuần vùng biển đông bắc và cho khắc một bài thơ chữ Hán lên vách núi bên bờ vịnh Hạ Long. Năm 1729, chúa Trịnh Cương cũng khắc thơ ở đây. Từ đó ngọn núi có tên là núi Bài Thơ, nay ở phường Hồng Gai, đỉnh cao 168 m, một nửa chân núi nằm dưới nước. Cũng thời Lê sơ, triều đình ban hành bộ Quốc triều hình luật với nhiều quy định khắt khe về buôn bán với nước ngoài, nên thương cảng Vân Đồn kém sầm uất hơn thời Lý, Trần."},
+ hoi:[
+  {"lv":"B","q":"Năm 1416, Lê Lợi tổ chức Hội thề ở đâu?","a":["Lũng Nhai","Đông Quan","Diên Hồng","Bình Than"],"d":0,"g":"Bài 16: Hội thề ở Lũng Nhai (Thanh Hóa)."},
+  {"lv":"B","q":"Đầu năm 1418, Lê Lợi tự xưng là gì?","a":["Bình Định Vương","Lý Nam Đế","An Dương Vương","Quang Trung"],"d":0,"g":"Bài 16: Lê Lợi tự xưng là Bình Định Vương."},
+  {"lv":"B","q":"Ai trở thành quân sư của Lê Lợi?","a":["Nguyễn Trãi","Trần Quốc Tuấn","Lý Thường Kiệt","Lê Văn Hưu"],"d":0,"g":"Bài 16: Nguyễn Trãi trở thành quân sư của Lê Lợi."},
+  {"lv":"B","q":"Bình Ngô đại cáo là tác phẩm của ai?","a":["Nguyễn Trãi","Lê Lợi","Lê Thánh Tông","Trần Quốc Tuấn"],"d":0,"g":"Bình Ngô đại cáo là tác phẩm của Nguyễn Trãi."},
+  {"lv":"H","q":"Năm 1427, nghĩa quân Lam Sơn giành thắng lợi quyết định ở đâu?","a":["Chi Lăng và Xương Giang","Rạch Gầm – Xoài Mút","Sông Như Nguyệt","Đông Bộ Đầu"],"d":0,"g":"Bài 16: thắng lợi quyết định ở Chi Lăng (Lạng Sơn) và Xương Giang (Bắc Giang)."},
+  {"lv":"H","q":"Lê Lợi và Nguyễn Trãi chủ trương tạm hòa với quân Minh nhằm mục đích gì?","a":["Để củng cố lực lượng","Để đầu hàng quân Minh","Để dời đô","Để mở cửa buôn bán"],"d":0,"g":"Bài 16: tạm hòa với quân Minh để củng cố lực lượng."},
+  {"lv":"V","q":"Ý nghĩa của khởi nghĩa Lam Sơn là gì?","a":["Chấm dứt hơn 20 năm đô hộ của nhà Minh, khôi phục nền độc lập","Chấm dứt thời kì Bắc thuộc","Mở đầu thời Nam – Bắc triều","Thống nhất Đàng Trong và Đàng Ngoài"],"d":0,"g":"Bài 16: chấm dứt hơn 20 năm đô hộ của nhà Minh, khôi phục nền độc lập, mở ra thời kì phát triển mới."},
+  {"lv":"V","q":"Sắp xếp các sự kiện của khởi nghĩa Lam Sơn theo đúng trình tự thời gian.","a":["Hội thề Lũng Nhai → Dựng cờ khởi nghĩa ở Lam Sơn → Trận Tốt Động – Chúc Động → Trận Chi Lăng – Xương Giang","Trận Chi Lăng – Xương Giang → Trận Tốt Động – Chúc Động → Dựng cờ khởi nghĩa ở Lam Sơn → Hội thề Lũng Nhai","Trận Tốt Động – Chúc Động → Hội thề Lũng Nhai → Dựng cờ khởi nghĩa ở Lam Sơn → Trận Chi Lăng – Xương Giang","Hội thề Lũng Nhai → Trận Tốt Động – Chúc Động → Dựng cờ khởi nghĩa ở Lam Sơn → Trận Chi Lăng – Xương Giang"],"d":0,"g":"Năm 1416, đầu năm 1418, ngày 7/11/1426, tháng 10/1427."},
+  {"ds":1,"q":"Đọc tư liệu: “Ngày 10/12/1427, Hội thề Đông Quan diễn ra giữa đại diện quân Minh và bộ chỉ huy nghĩa quân. Tháng 1/1428, quân Minh rút hết về nước.”","y":[["Hội thề Đông Quan diễn ra năm 1427.",true],["Đến tháng 1/1428, quân Minh rút hết về nước.",true],["Hội thề Đông Quan diễn ra giữa nghĩa quân và quân Thanh.",false],["Sau Hội thề Đông Quan, quân Minh ở lại cai trị thêm 20 năm.",false]],"g":"Hội thề diễn ra với quân Minh; tháng 1/1428 quân Minh rút hết về nước (Bài 16)."},
+  {"tl":1,"q":"Lê Lợi lên ngôi hoàng đế, lập nhà Lê sơ vào năm nào? (ghi số)","d":"1428","g":"Năm 1428."}]},
+
+{id:8, ten:"Đại Việt TK XVI–XVIII, Tây Sơn", moc:"1789", khoang:"Năm 1527 – cuối thế kỉ XVIII", lop:"8", mau:"#1f5f8b", hinh:"ngua",
+ canh:[
+  {"moc":"Năm 1527","tieu":"Nhà Mạc ra đời","loi":"Năm 1527, Mạc Đăng Dung lật đổ triều Lê sơ, lên ngôi vua. Nam triều và Bắc triều xung đột gần 60 năm."},
+  {"moc":"Trịnh – Nguyễn","tieu":"Đàng Trong, Đàng Ngoài","loi":"Xung đột Trịnh – Nguyễn khiến đất nước bị chia cắt: Đàng Ngoài từ sông Gianh trở ra bắc, Đàng Trong từ sông Gianh trở vào nam."},
+  {"moc":"TK XVI – XVIII","tieu":"Khai phá phương Nam","loi":"Chúa Nguyễn lập phủ Phú Yên (1611), phủ Gia Định (1698); các đô thị như Phố Hiến, Hội An hưng thịnh; chữ Quốc ngữ ra đời."},
+  {"moc":"Năm 1771","tieu":"Khởi nghĩa Tây Sơn","loi":"Năm 1771, ba anh em Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ khởi nghĩa ở Tây Sơn."},
+  {"moc":"1785 và 1789","tieu":"Rạch Gầm – Xoài Mút, Ngọc Hồi – Đống Đa","loi":"Năm 1785, Nguyễn Huệ đánh tan quân Xiêm ở Rạch Gầm – Xoài Mút. Tết năm 1789, vua Quang Trung đại phá quân Thanh ở Ngọc Hồi – Đống Đa."}],
+ chot:"Tết năm 1789, vua Quang Trung đại phá quân Thanh ở Ngọc Hồi – Đống Đa.",
+ chungcu:[
+  {"loai":"Bản đồ","ten":"Sông Gianh","mota":"Đàng Ngoài là vùng đất từ sông Gianh trở ra bắc; Đàng Trong là vùng đất từ sông Gianh trở vào nam.","hinh":"images/cc-08-1.jpg","nguon":"Hình minh họa, dựng lại theo mô tả trong SGK Lịch sử và Địa lí lớp 8, bài 5, không phải ảnh tư liệu."},
+  {"loai":"Tư liệu","ten":"Khai phá vùng đất phía Nam","mota":"Năm 1611 lập phủ Phú Yên, năm 1698 lập phủ Gia Định; năm 1757 chúa Nguyễn hoàn thiện hệ thống chính quyền trên vùng đất Nam Bộ ngày nay. Đội Hoàng Sa, đội Bắc Hải khai thác và thực thi chủ quyền ở Hoàng Sa, Trường Sa.","hinh":"images/cc-08-2-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 8, bài 6, không phải ảnh tư liệu."},
+  {"loai":"Tư liệu","ten":"Phong trào Tây Sơn","mota":"Năm 1771 khởi nghĩa ở Tây Sơn thượng đạo; năm 1785 đánh tan quân Xiêm ở Rạch Gầm – Xoài Mút; rạng sáng mùng 5 Tết (30/1/1789) thắng lợi quyết định ở Ngọc Hồi và Đống Đa.","hinh":"images/cc-08-3-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 8, bài 8, không phải ảnh tư liệu."}],
+ nhanxet:[
+  {"t":"Phong trào Tây Sơn xóa bỏ tình trạng chia cắt đất nước và đánh tan quân xâm lược Xiêm, Thanh.","dung":true,"g":"Đúng. Đất nước bị chia cắt (chứng cứ 1) và các thắng lợi của Tây Sơn (chứng cứ 3) cho thấy điều đó."},
+  {"t":"Trong các thế kỉ XVI – XVIII, đất nước luôn thống nhất.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 1: sông Gianh từng là ranh giới chia cắt đất nước."},
+  {"t":"Các chúa Nguyễn không quan tâm đến quần đảo Hoàng Sa, Trường Sa.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 2: đội Hoàng Sa và đội Bắc Hải khai thác, thực thi chủ quyền ở hai quần đảo."}],
+ que:{"ten":"Trấn An Quảng và đình làng trên đảo Quan Lạn","doan":["Đời vua Lê Anh Tông (1556 đến 1573), vì kiêng tên húy nhà vua, An Bang được đổi gọi là An Quảng.","Thời nhà Mạc mở cửa buôn bán nên Vân Đồn hưng thịnh trở lại; nhà Mạc còn xây thành lũy ở Cẩm Phả, Hạ Long để phòng thủ. Thời Lê trung hưng dựng đình làng cho cư dân biển đảo như đình Cái Làng, đình Cống Cái ở Quan Lạn. Cuối thế kỷ XVII, thuyền buôn nước ngoài được vào sâu trong nội địa, Kẻ Chợ, Phố Hiến, Hội An thành trung tâm mới, Vân Đồn mất dần vai trò.","Thời Tây Sơn, phủ Kinh Môn với 7 huyện, có cả Đông Triều, được sáp nhập vào An Quảng, làm An Quảng trở thành một trấn lớn."],"ghinho":"Vân Đồn sầm uất suốt từ thế kỷ XII đến thế kỷ XVII rồi nhường chỗ cho các đô thị mới.","nguon":[{"t":"Quảng Ninh","u":"https://vi.wikipedia.org/wiki/Quảng_Ninh"},{"t":"Thương cảng Vân Đồn","u":"https://vi.wikipedia.org/wiki/Thương_cảng_Vân_Đồn"}],"hinh":"images/que-08-ai.jpg","hinhghi":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo thông tin trên Wikipedia, không phải ảnh tư liệu.","mota":"Đời vua Lê Anh Tông (1556 đến 1573), vì kiêng tên húy nhà vua, An Bang được đổi gọi là An Quảng. Thời nhà Mạc mở cửa buôn bán nên Vân Đồn hưng thịnh trở lại; nhà Mạc còn xây thành lũy ở Cẩm Phả, Hạ Long để phòng thủ. Thời Lê trung hưng dựng đình làng cho cư dân biển đảo như đình Cái Làng, đình Cống Cái ở Quan Lạn. Cuối thế kỷ XVII, thuyền buôn nước ngoài được vào sâu trong nội địa, Kẻ Chợ, Phố Hiến, Hội An thành trung tâm mới, Vân Đồn mất dần vai trò. Thời Tây Sơn, phủ Kinh Môn với 7 huyện, có cả Đông Triều, được sáp nhập vào An Quảng, làm An Quảng trở thành một trấn lớn."},
+ hoi:[
+  {"lv":"B","q":"Năm 1527, ai lật đổ triều Lê sơ, lên ngôi vua?","a":["Mạc Đăng Dung","Nguyễn Kim","Nguyễn Hoàng","Nguyễn Huệ"],"d":0,"g":"Bài 5: Mạc Đăng Dung phế truất vua Lê Cung Hoàng, lật đổ triều Lê sơ, lên ngôi vua."},
+  {"lv":"B","q":"Ranh giới giữa Đàng Trong và Đàng Ngoài là con sông nào?","a":["Sông Gianh","Sông Hồng","Sông Bạch Đằng","Sông Như Nguyệt"],"d":0,"g":"Bài 5: sông Gianh."},
+  {"lv":"B","q":"Năm 1698, phủ nào được thành lập?","a":["Phủ Gia Định","Phủ Phú Yên","Phủ Thuận Hóa","Phủ Quảng Nam"],"d":0,"g":"Bài 6: năm 1698, phủ Gia Định được thành lập."},
+  {"lv":"B","q":"Năm 1771, khởi nghĩa Tây Sơn bùng nổ ở đâu?","a":["Tây Sơn thượng đạo (nay thuộc An Khê, Gia Lai)","Lam Sơn (Thanh Hóa)","Mê Linh","Yên Thế"],"d":0,"g":"Bài 8: ở vùng Tây Sơn thượng đạo (nay thuộc An Khê, Gia Lai)."},
+  {"lv":"H","q":"Khẩu hiệu của nghĩa quân Tây Sơn là gì?","a":["Lấy của người giàu chia cho người nghèo","Phù Lê diệt Mạc","Tiến công trước để tự vệ","Giúp vua cứu nước"],"d":0,"g":"Bài 8: khẩu hiệu “lấy của người giàu chia cho người nghèo”."},
+  {"lv":"H","q":"Xung đột Trịnh – Nguyễn gây ra hậu quả gì?","a":["Đất nước bị chia cắt, sức người sức của suy kiệt","Đất nước được thống nhất","Quân Minh rút về nước","Kinh đô dời về Hoa Lư"],"d":0,"g":"Bài 5: đất nước bị chia cắt; cuộc xung đột làm suy kiệt sức người, sức của."},
+  {"lv":"V","q":"Ý nghĩa của phong trào Tây Sơn là gì?","a":["Xóa bỏ tình trạng chia cắt, bảo vệ vững chắc nền độc lập của Tổ quốc","Mở đầu thời Bắc thuộc","Lập ra triều Mạc","Mở đầu thời Lê sơ"],"d":0,"g":"Bài 8: lật đổ các chính quyền Nguyễn – Trịnh, xóa bỏ tình trạng chia cắt, bảo vệ vững chắc nền độc lập và chủ quyền lãnh thổ."},
+  {"lv":"V","q":"Sắp xếp các sự kiện của phong trào Tây Sơn theo đúng trình tự thời gian.","a":["Khởi nghĩa ở Tây Sơn thượng đạo → Đánh tan quân Xiêm → Lật đổ chúa Trịnh → Đại phá quân Thanh","Đại phá quân Thanh → Lật đổ chúa Trịnh → Đánh tan quân Xiêm → Khởi nghĩa ở Tây Sơn thượng đạo","Lật đổ chúa Trịnh → Khởi nghĩa ở Tây Sơn thượng đạo → Đánh tan quân Xiêm → Đại phá quân Thanh","Khởi nghĩa ở Tây Sơn thượng đạo → Lật đổ chúa Trịnh → Đánh tan quân Xiêm → Đại phá quân Thanh"],"d":0,"g":"Năm 1771, năm 1785, tháng 7/1786, năm 1789."},
+  {"ds":1,"q":"Đọc tư liệu: “Rạng sáng mùng 5 Tết (30-1-1789), quân Tây Sơn giành thắng lợi quyết định ở đồn Ngọc Hồi và Đống Đa (Hà Nội). Quân Thanh đại bại, phải rút chạy về nước.”","y":[["Quân xâm lược bị đánh tan năm 1789 là quân Thanh.",true],["Trận đánh diễn ra vào dịp Tết.",true],["Người chỉ huy quân Thanh là Hoằng Tháo.",false],["Sau trận này, quân Thanh chiếm được Thăng Long.",false]],"g":"Quân Thanh do Tôn Sĩ Nghị chỉ huy (cuối năm 1788); quân Thanh đại bại, phải rút về nước (Bài 8)."},
+  {"tl":1,"q":"Nguyễn Huệ lên ngôi hoàng đế, lấy niên hiệu Quang Trung vào năm nào? (ghi số)","d":"1788","g":"Tháng 12/1788."}]},
+
+{id:9, ten:"Việt Nam TK XIX – đầu XX", moc:"1858", khoang:"Năm 1802 – đầu thế kỉ XX", lop:"8", mau:"#5b4a8a", hinh:"tau",
+ canh:[
+  {"moc":"Năm 1802","tieu":"Nhà Nguyễn","loi":"Năm 1802, Nguyễn Ánh đánh bại triều Tây Sơn, lập ra triều Nguyễn, lấy niên hiệu là Gia Long, đặt kinh đô ở Phú Xuân (Huế)."},
+  {"moc":"Năm 1858","tieu":"Pháp nổ súng xâm lược","loi":"Ngày 1 tháng 9 năm 1858, liên quân Pháp và Tây Ban Nha tấn công Đà Nẵng, mở đầu quá trình xâm lược Việt Nam."},
+  {"moc":"Năm 1885","tieu":"Phong trào Cần vương","loi":"Ngày 13 tháng 7 năm 1885, Tôn Thất Thuyết thay mặt vua ban dụ Cần vương, kêu gọi toàn dân khởi nghĩa giúp vua cứu nước."},
+  {"moc":"Đầu TK XX","tieu":"Phan Bội Châu, Phan Châu Trinh","loi":"Đầu thế kỉ XX, Phan Bội Châu lập Duy tân hội, tổ chức phong trào Đông du; Phan Châu Trinh mở cuộc vận động Duy tân ở Trung Kì."},
+  {"moc":"Năm 1911","tieu":"Ra đi tìm đường cứu nước","loi":"Năm 1911, Nguyễn Tất Thành rời bến Nhà Rồng, ra đi tìm đường cứu nước."}],
+ chot:"Từ năm 1858, nhân dân ta liên tiếp đứng lên chống Pháp xâm lược.",
+ chungcu:[
+  {"loai":"Tư liệu","ten":"Dụ Cần vương","mota":"Ngày 13/7/1885, Tôn Thất Thuyết thay mặt vua ban dụ Cần vương, kêu gọi toàn dân khởi nghĩa giúp vua cứu nước.","hinh":"images/cc-09-1-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 8, bài 18, không phải ảnh tư liệu."},
+  {"loai":"Hiện vật","ten":"Đại Nam nhất thống toàn đồ","mota":"Năm 1838, Quốc sử quán triều Nguyễn cho vẽ bản đồ Đại Nam nhất thống toàn đồ.","hinh":"images/cc-09-2.jpg","nguon":"Hình minh họa, dựng lại theo mô tả trong SGK Lịch sử và Địa lí lớp 8, bài 16, không phải ảnh tư liệu."},
+  {"loai":"Bản đồ","ten":"Pháp xâm lược Việt Nam","mota":"Ngày 1/9/1858, liên quân Pháp – Tây Ban Nha tấn công Đà Nẵng; năm 1859 chiếm thành Gia Định; năm 1867 chiếm ba tỉnh miền Tây Nam Kì; năm 1873 và năm 1882 tấn công Bắc Kì.","hinh":"images/cc-09-3.jpg","nguon":"Hình minh họa, dựng lại theo mô tả trong SGK Lịch sử và Địa lí lớp 8, bài 17, không phải ảnh tư liệu."}],
+ nhanxet:[
+  {"t":"Khi thực dân Pháp xâm lược, nhân dân ta liên tiếp đứng lên chống Pháp.","dung":true,"g":"Đúng. Pháp xâm lược từ năm 1858 (chứng cứ 3); dụ Cần vương kêu gọi toàn dân khởi nghĩa (chứng cứ 1)."},
+  {"t":"Thực dân Pháp nổ súng xâm lược đầu tiên ở Hà Nội.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 3: liên quân Pháp – Tây Ban Nha tấn công Đà Nẵng."},
+  {"t":"Dụ Cần vương được ban năm 1858.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 1: ngày 13/7/1885."}],
+ que:{"ten":"Tỉnh Quảng Yên và vùng mỏ thời Pháp thuộc","doan":["Thời Nguyễn, An Quảng đổi thành trấn Quảng Yên (năm Minh Mạng thứ 3), năm 1831 thành tỉnh Quảng Yên.","Ngày 12/3/1883, sau khi chiếm Hà Nội, 500 lính Pháp do Henri Rivière cầm đầu đánh chiếm khu mỏ Quảng Ninh. Từ năm 1885 đến đầu thế kỷ XX, nhiều cuộc khởi nghĩa hưởng ứng phong trào Cần Vương nổ ra ở đảo Cái Bầu, đảo Cái Bàn, vùng Đông Triều; có cuộc kéo dài gần mười năm.","Thực dân Pháp lập Công ty than Bắc Kỳ, độc quyền khai thác than ở Hồng Quảng, Mạo Khê, Vàng Danh, Cẩm Phả, Hà Tu. Năm 1899, Pháp tách phần bắc tỉnh Quảng Yên lập tỉnh Hải Ninh. Vùng mỏ trở thành nơi giai cấp công nhân Việt Nam hình thành sớm nhất."],"ghinho":"Than của quê em bị thực dân vơ vét, và người thợ mỏ sớm đứng lên đấu tranh.","nguon":[{"t":"Quảng Ninh","u":"https://vi.wikipedia.org/wiki/Quảng_Ninh"}],"hinh":"images/que-09-ai.jpg","hinhghi":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo thông tin trên Wikipedia, không phải ảnh tư liệu.","mota":"Thời Nguyễn, An Quảng đổi thành trấn Quảng Yên (năm Minh Mạng thứ 3), năm 1831 thành tỉnh Quảng Yên. Ngày 12/3/1883, sau khi chiếm Hà Nội, 500 lính Pháp do Henri Rivière cầm đầu đánh chiếm khu mỏ Quảng Ninh. Từ năm 1885 đến đầu thế kỷ XX, nhiều cuộc khởi nghĩa hưởng ứng phong trào Cần Vương nổ ra ở đảo Cái Bầu, đảo Cái Bàn, vùng Đông Triều; có cuộc kéo dài gần mười năm. Thực dân Pháp lập Công ty than Bắc Kỳ, độc quyền khai thác than ở Hồng Quảng, Mạo Khê, Vàng Danh, Cẩm Phả, Hà Tu. Năm 1899, Pháp tách phần bắc tỉnh Quảng Yên lập tỉnh Hải Ninh. Vùng mỏ trở thành nơi giai cấp công nhân Việt Nam hình thành sớm nhất."},
+ hoi:[
+  {"lv":"B","q":"Năm 1802, Nguyễn Ánh lập triều Nguyễn, đặt kinh đô ở đâu?","a":["Phú Xuân (Huế)","Thăng Long","Gia Định","Hoa Lư"],"d":0,"g":"Bài 16: kinh đô ở Phú Xuân (Huế)."},
+  {"lv":"B","q":"Ngày 1/9/1858, liên quân Pháp – Tây Ban Nha tấn công nơi nào?","a":["Đà Nẵng","Gia Định","Hà Nội","Huế"],"d":0,"g":"Bài 17: tấn công Đà Nẵng, mở đầu quá trình xâm lược Việt Nam."},
+  {"lv":"B","q":"Ai lãnh đạo khởi nghĩa nông dân Yên Thế?","a":["Đề Thám","Phan Đình Phùng","Nguyễn Thiện Thuật","Tôn Thất Thuyết"],"d":0,"g":"Bài 18: khởi nghĩa Yên Thế (1884 – 1913) do Đề Thám lãnh đạo."},
+  {"lv":"B","q":"Tháng 5/1904, Phan Bội Châu lập tổ chức nào?","a":["Duy tân hội","Mặt trận Việt Minh","Hội nghị Diên Hồng","Đảng Cộng sản Việt Nam"],"d":0,"g":"Bài 19: Phan Bội Châu lập Duy tân hội."},
+  {"lv":"H","q":"Mục đích của dụ Cần vương là gì?","a":["Kêu gọi toàn dân khởi nghĩa giúp vua cứu nước","Kêu gọi mở cửa buôn bán","Kêu gọi thanh niên sang Nhật Bản học","Kêu gọi xây kinh đô mới"],"d":0,"g":"Bài 18: dụ Cần vương kêu gọi toàn dân khởi nghĩa giúp vua cứu nước."},
+  {"lv":"H","q":"Phong trào Đông du (1905 – 1908) đưa thanh niên yêu nước sang đâu học tập?","a":["Nhật Bản","Pháp","Mỹ","Xiêm"],"d":0,"g":"Bài 19: Duy tân hội tổ chức phong trào Đông du, đưa thanh niên sang Nhật Bản học tập."},
+  {"lv":"V","q":"So với phong trào Đông du, hướng đi của Nguyễn Tất Thành năm 1911 khác ở điểm nào?","a":["Sang phương Tây","Cũng sang Nhật Bản","Ở lại trong nước lập căn cứ","Sang nhà Thanh cầu viện"],"d":0,"g":"Đông du đưa thanh niên sang Nhật Bản; ngày 5/6/1911, Nguyễn Tất Thành rời bến Nhà Rồng sang phương Tây (Bài 19)."},
+  {"lv":"V","q":"Sắp xếp các sự kiện theo đúng trình tự thời gian.","a":["Pháp tấn công Đà Nẵng → Ban dụ Cần vương → Lập Duy tân hội → Nguyễn Tất Thành ra đi tìm đường cứu nước","Nguyễn Tất Thành ra đi tìm đường cứu nước → Lập Duy tân hội → Ban dụ Cần vương → Pháp tấn công Đà Nẵng","Lập Duy tân hội → Pháp tấn công Đà Nẵng → Ban dụ Cần vương → Nguyễn Tất Thành ra đi tìm đường cứu nước","Pháp tấn công Đà Nẵng → Lập Duy tân hội → Ban dụ Cần vương → Nguyễn Tất Thành ra đi tìm đường cứu nước"],"d":0,"g":"Năm 1858, năm 1885, năm 1904, năm 1911."},
+  {"ds":1,"q":"Đọc tư liệu: “Năm 1906, Phan Châu Trinh cùng nhóm sĩ phu tiến bộ ở Quảng Nam mở cuộc vận động Duy tân ở Trung Kì.”","y":[["Cuộc vận động Duy tân diễn ra ở Trung Kì.",true],["Phan Châu Trinh cùng các sĩ phu tiến bộ ở Quảng Nam mở cuộc vận động.",true],["Cuộc vận động Duy tân bắt đầu năm 1885.",false],["Phan Châu Trinh là người lập Duy tân hội năm 1904.",false]],"g":"Cuộc vận động bắt đầu năm 1906; Duy tân hội do Phan Bội Châu lập năm 1904 (Bài 19)."},
+  {"tl":1,"q":"Thực dân Pháp bắt đầu xâm lược Việt Nam vào năm nào? (ghi số)","d":"1858","g":"Năm 1858."}]},
+
+{id:10, ten:"Việt Nam 1918 – 1945", moc:"1945", khoang:"Năm 1918 – năm 1945", lop:"9", mau:"#c0392b", hinh:"co",
+ canh:[
+  {"moc":"1919 – 1929","tieu":"Nguyễn Ái Quốc chuẩn bị thành lập Đảng","loi":"Tháng 6/1919, Nguyễn Ái Quốc gửi bản Yêu sách của nhân dân An Nam tới Hội nghị Véc-xai. Năm 1920, Người đọc Luận cương của Lê-nin về vấn đề dân tộc và thuộc địa, tham dự Đại hội Tua. Năm 1925, Người sáng lập Hội Việt Nam Cách mạng Thanh niên. Năm 1929, ba tổ chức cộng sản ra đời."},
+  {"moc":"Năm 1930","tieu":"Đảng Cộng sản Việt Nam ra đời","loi":"Đầu năm 1930, Nguyễn Ái Quốc chủ trì Hội nghị hợp nhất các tổ chức cộng sản tại Hương Cảng (Trung Quốc), thành lập Đảng Cộng sản Việt Nam."},
+  {"moc":"1930 – 1931","tieu":"Phong trào 1930 – 1931","loi":"Tháng 9 và tháng 10 năm 1930, phong trào lên đến đỉnh cao, quyết liệt nhất ở Nghệ An và Hà Tĩnh, nơi chính quyền nhân dân được thành lập dưới hình thức các xô viết."},
+  {"moc":"Năm 1941","tieu":"Mặt trận Việt Minh","loi":"Tháng 5 năm 1941, Nguyễn Ái Quốc chủ trì Hội nghị Trung ương lần thứ tám tại Pác Bó (Cao Bằng). Ngày 19 tháng 5 năm 1941, Mặt trận Việt Minh được thành lập."},
+  {"moc":"Tháng 8/1945","tieu":"Cách mạng tháng Tám","loi":"Tháng 8 năm 1945, nhân dân cả nước tổng khởi nghĩa giành chính quyền."},
+  {"moc":"2/9/1945","tieu":"Tuyên ngôn độc lập","loi":"Ngày 2 tháng 9 năm 1945, tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa."}],
+ chot:"Ngày 2/9/1945, nước Việt Nam Dân chủ Cộng hòa ra đời.",
+ chungcu:[
+  {"loai":"Tư liệu","ten":"Hội nghị hợp nhất","mota":"Đầu năm 1930, Nguyễn Ái Quốc triệu tập và chủ trì Hội nghị hợp nhất các tổ chức cộng sản tại Hương Cảng (Trung Quốc); hội nghị thống nhất các tổ chức cộng sản thành Đảng Cộng sản Việt Nam.","hinh":"images/cc-10-1-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 9, bài 6, không phải ảnh tư liệu."},
+  {"loai":"Bản đồ","ten":"Tổng khởi nghĩa tháng 8/1945","mota":"Tối 19/8 khởi nghĩa thắng lợi ở Hà Nội; ngày 23/8 ở Huế; ngày 25/8 ở Sài Gòn; ngày 28/8, Đồng Nai Thượng và Hà Tiên là hai tỉnh cuối cùng giành được chính quyền.","hinh":"images/cc-10-2.jpg","nguon":"Hình minh họa, dựng lại theo mô tả trong SGK Lịch sử và Địa lí lớp 9, bài 8, không phải ảnh tư liệu."},
+  {"loai":"Tư liệu","ten":"Tuyên ngôn Độc lập","mota":"Ngày 2/9/1945, tại Quảng trường Ba Đình (Hà Nội), Chủ tịch Hồ Chí Minh thay mặt Chính phủ lâm thời đọc Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa.","hinh":"images/cc-10-3-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 9, bài 8, không phải ảnh tư liệu."}],
+ nhanxet:[
+  {"t":"Tổng khởi nghĩa tháng Tám thắng lợi trong cả nước, khai sinh nước Việt Nam Dân chủ Cộng hòa.","dung":true,"g":"Đúng. Khởi nghĩa thắng lợi từ Hà Nội, Huế, Sài Gòn đến các tỉnh (chứng cứ 2) và Tuyên ngôn Độc lập (chứng cứ 3)."},
+  {"t":"Cách mạng tháng Tám chỉ diễn ra ở Hà Nội.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 2: khởi nghĩa thắng lợi trong cả nước."},
+  {"t":"Đảng Cộng sản Việt Nam được thành lập tại Pác Bó (Cao Bằng).","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 1: Hội nghị hợp nhất diễn ra tại Hương Cảng (Trung Quốc)."}],
+ que:{"ten":"Tổng bãi công của thợ mỏ ngày 12/11/1936","doan":["Ngày 12/11/1936, khoảng 3 vạn thợ mỏ Quảng Ninh tổng bãi công đòi tăng lương, giảm giờ làm. Cuộc bãi công bắt đầu ở Cẩm Phả rồi lan ra Hòn Gai, Mông Dương, Cửa Ông; công nhân lập đội bảo vệ, giữ vững hàng ngũ trước sự đàn áp.","Sau 16 ngày đấu tranh, ngày 28/11/1936 chủ mỏ phải chấp nhận các yêu sách. Ngày 12/11 trở thành Ngày truyền thống công nhân vùng mỏ, còn gọi là Ngày vùng mỏ bất khuất; Quảng Ninh có quảng trường mang tên 12/11.","Trong Cách mạng tháng Tám năm 1945, giành chính quyền ở Quảng Ninh rất gay go: quân Nhật chưa đầu hàng, quân Tưởng tràn đến, thổ phỉ hoành hành, quân Pháp quay lại chiếm Cô Tô, Vạn Hoa."],"ghinho":"Ngày 12/11 là ngày truyền thống của người thợ mỏ quê em.","nguon":[{"t":"Ngày truyền thống ngành than Việt Nam","u":"https://vi.wikipedia.org/wiki/Ngày_truyền_thống_ngành_than_Việt_Nam"},{"t":"Quảng Ninh","u":"https://vi.wikipedia.org/wiki/Quảng_Ninh"}],"hinh":"images/que-10-ai.jpg","hinhghi":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo thông tin trên Wikipedia, không phải ảnh tư liệu.","mota":"Ngày 12/11/1936, khoảng 3 vạn thợ mỏ Quảng Ninh tổng bãi công đòi tăng lương, giảm giờ làm. Cuộc bãi công bắt đầu ở Cẩm Phả rồi lan ra Hòn Gai, Mông Dương, Cửa Ông; công nhân lập đội bảo vệ, giữ vững hàng ngũ trước sự đàn áp. Sau 16 ngày đấu tranh, ngày 28/11/1936 chủ mỏ phải chấp nhận các yêu sách. Ngày 12/11 trở thành Ngày truyền thống công nhân vùng mỏ, còn gọi là Ngày vùng mỏ bất khuất; Quảng Ninh có quảng trường mang tên 12/11. Trong Cách mạng tháng Tám năm 1945, giành chính quyền ở Quảng Ninh rất gay go: quân Nhật chưa đầu hàng, quân Tưởng tràn đến, thổ phỉ hoành hành, quân Pháp quay lại chiếm Cô Tô, Vạn Hoa."},
+ hoi:[
+  {"lv":"B","q":"Năm 1925, Nguyễn Ái Quốc sáng lập tổ chức nào?","a":["Hội Việt Nam Cách mạng Thanh niên","Mặt trận Việt Minh","Việt Nam Quang phục hội","Hội Liên hiệp thuộc địa"],"d":0,"g":"Bài 6: năm 1925, Nguyễn Ái Quốc sáng lập Hội Việt Nam Cách mạng Thanh niên."},
+  {"lv":"B","q":"Đầu năm 1930, Hội nghị hợp nhất các tổ chức cộng sản diễn ra ở đâu?","a":["Hương Cảng (Trung Quốc)","Pác Bó (Cao Bằng)","Tân Trào","Ba Đình (Hà Nội)"],"d":0,"g":"Bài 6: tại Hương Cảng (Trung Quốc)."},
+  {"lv":"B","q":"Ai đọc Tuyên ngôn Độc lập ngày 2/9/1945?","a":["Chủ tịch Hồ Chí Minh","Phan Bội Châu","Phan Châu Trinh","Tôn Thất Thuyết"],"d":0,"g":"Bài 8: Chủ tịch Hồ Chí Minh thay mặt Chính phủ lâm thời đọc Tuyên ngôn Độc lập."},
+  {"lv":"B","q":"Tháng 9 và tháng 10/1930, phong trào cách mạng quyết liệt nhất ở đâu?","a":["Nghệ An và Hà Tĩnh","Hà Nội và Hải Phòng","Huế và Đà Nẵng","Sài Gòn và Gia Định"],"d":0,"g":"Bài 7: quyết liệt nhất ở Nghệ An và Hà Tĩnh, nơi chính quyền nhân dân được thành lập dưới hình thức các xô viết."},
+  {"lv":"H","q":"Mặt trận Việt Minh được thành lập nhằm mục đích gì?","a":["Tập hợp đông đảo các tầng lớp nhân dân để giải phóng dân tộc","Mở rộng buôn bán với nước ngoài","Lập ra một triều đình mới","Kêu gọi thanh niên sang Nhật Bản học"],"d":0,"g":"Bài 8: nhằm tập hợp đông đảo các tầng lớp nhân dân để giải phóng dân tộc."},
+  {"lv":"H","q":"Sự ra đời của Đảng Cộng sản Việt Nam có ý nghĩa gì?","a":["Chấm dứt cuộc khủng hoảng về đường lối cứu nước và giai cấp lãnh đạo","Kết thúc Chiến tranh thế giới thứ hai","Thống nhất đất nước về mặt nhà nước","Mở đầu công cuộc Đổi mới"],"d":0,"g":"Bài 6: Đảng ra đời đã chấm dứt cuộc khủng hoảng về đường lối cứu nước và giai cấp lãnh đạo."},
+  {"lv":"V","q":"Ý nghĩa của Cách mạng tháng Tám năm 1945 là gì?","a":["Phá tan xiềng xích nô lệ, lật nhào ngai vàng phong kiến, lập nên nước Việt Nam Dân chủ Cộng hòa","Chấm dứt thời kì Bắc thuộc","Thống nhất đất nước về mặt nhà nước","Mở đầu công cuộc Đổi mới"],"d":0,"g":"Bài 8: phá tan xiềng xích nô lệ của Pháp – Nhật, lật nhào ngai vàng phong kiến, lập nên nước Việt Nam Dân chủ Cộng hòa."},
+  {"lv":"V","q":"Sắp xếp các sự kiện theo đúng trình tự thời gian.","a":["Đảng Cộng sản Việt Nam ra đời → Mặt trận Việt Minh thành lập → Tổng khởi nghĩa thắng lợi ở Hà Nội → Đọc Tuyên ngôn Độc lập","Đọc Tuyên ngôn Độc lập → Tổng khởi nghĩa thắng lợi ở Hà Nội → Mặt trận Việt Minh thành lập → Đảng Cộng sản Việt Nam ra đời","Tổng khởi nghĩa thắng lợi ở Hà Nội → Đảng Cộng sản Việt Nam ra đời → Mặt trận Việt Minh thành lập → Đọc Tuyên ngôn Độc lập","Đảng Cộng sản Việt Nam ra đời → Tổng khởi nghĩa thắng lợi ở Hà Nội → Mặt trận Việt Minh thành lập → Đọc Tuyên ngôn Độc lập"],"d":0,"g":"Đầu năm 1930, ngày 19/5/1941, tối 19/8/1945, ngày 2/9/1945."},
+  {"ds":1,"q":"Đọc tư liệu: “Ngày 13/8/1945, Ủy ban Khởi nghĩa toàn quốc được thành lập và ban bố Quân lệnh số 1, chính thức phát lệnh Tổng khởi nghĩa trong cả nước. Quốc dân Đại hội ở Tân Trào (16 – 17/8) tán thành chủ trương Tổng khởi nghĩa.”","y":[["Quân lệnh số 1 phát lệnh Tổng khởi nghĩa trong cả nước.",true],["Quốc dân Đại hội họp ở Tân Trào.",true],["Quốc dân Đại hội họp ở Hương Cảng.",false],["Ủy ban Khởi nghĩa toàn quốc được thành lập năm 1941.",false]],"g":"Ủy ban Khởi nghĩa toàn quốc được thành lập ngày 13/8/1945; Quốc dân Đại hội họp ở Tân Trào (Bài 8)."},
+  {"tl":1,"q":"Đảng Cộng sản Việt Nam ra đời vào năm nào? (ghi số)","d":"1930","g":"Đầu năm 1930."}]},
+
+{id:11, ten:"Việt Nam 1945 – 1975", moc:"1975", khoang:"Năm 1945 – năm 1975", lop:"9", mau:"#a83232", hinh:"co",
+ canh:[
+  {"moc":"19/12/1946","tieu":"Toàn quốc kháng chiến","loi":"Ngày 19 tháng 12 năm 1946, Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến chống thực dân Pháp."},
+  {"moc":"7/5/1954","tieu":"Chiến thắng Điện Biên Phủ","loi":"Ngày 7 tháng 5 năm 1954, chiến dịch Điện Biên Phủ toàn thắng. Năm 1954, Hiệp định Giơ-ne-vơ về lập lại hòa bình ở Đông Dương được kí kết."},
+  {"moc":"1954 – 1975","tieu":"Kháng chiến chống Mỹ","loi":"Miền Bắc làm nghĩa vụ hậu phương lớn, chi viện cho miền Nam; phong trào Đồng khởi, tiêu biểu ở Bến Tre, chuyển cách mạng miền Nam sang thế tiến công."},
+  {"moc":"Năm 1973","tieu":"Hiệp định Pa-ri","loi":"Năm 1973, Hiệp định Pa-ri được kí kết. Cuối tháng 3 năm 1973, Mỹ buộc phải rút quân khỏi miền Nam."},
+  {"moc":"30/4/1975","tieu":"Giải phóng miền Nam","loi":"Ngày 30 tháng 4 năm 1975, Chiến dịch Hồ Chí Minh toàn thắng. Ngày 2 tháng 5, Châu Đốc là tỉnh cuối cùng ở miền Nam được giải phóng."}],
+ chot:"Kết thúc 30 năm chiến tranh giải phóng dân tộc, đất nước độc lập, thống nhất.",
+ chungcu:[
+  {"loai":"Tư liệu","ten":"Lời kêu gọi toàn quốc kháng chiến","mota":"Tối 19/12/1946, Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến; nhân dân cả nước đứng lên kháng chiến chống thực dân Pháp.","hinh":"images/cc-11-1-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 9, bài 14, không phải ảnh tư liệu."},
+  {"loai":"Bản đồ","ten":"Chiến dịch Điện Biên Phủ","mota":"Chiến dịch diễn ra từ ngày 13/3 đến ngày 7/5/1954, chia làm ba đợt. Ngày 7/5/1954, toàn bộ Ban Tham mưu của Pháp phải đầu hàng.","hinh":"images/cc-11-2.jpg","nguon":"Hình minh họa, dựng lại theo mô tả trong SGK Lịch sử và Địa lí lớp 9, bài 15, không phải ảnh tư liệu."},
+  {"loai":"Tư liệu","ten":"Hiệp định Pa-ri","mota":"Sau 12 ngày đêm cuối năm 1972, được coi như trận “Điện Biên Phủ trên không”, Mỹ phải kí Hiệp định Pa-ri về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam (1973). Cuối tháng 3/1973, Mỹ rút quân khỏi miền Nam.","hinh":"images/cc-11-3-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 9, bài 17, không phải ảnh tư liệu."}],
+ nhanxet:[
+  {"t":"Nhân dân ta đánh bại thực dân Pháp, rồi buộc Mỹ rút quân và tiến tới giải phóng hoàn toàn miền Nam.","dung":true,"g":"Đúng. Lời kêu gọi (chứng cứ 1), Điện Biên Phủ (chứng cứ 2), Hiệp định Pa-ri (chứng cứ 3), rồi ngày 30/4/1975 Chiến dịch Hồ Chí Minh toàn thắng."},
+  {"t":"Chiến thắng Điện Biên Phủ diễn ra năm 1975.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 2: Điện Biên Phủ năm 1954."},
+  {"t":"Hiệp định Pa-ri được kí trước chiến thắng Điện Biên Phủ.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 2 và 3: Điện Biên Phủ năm 1954, Hiệp định Pa-ri năm 1973."}],
+ que:{"ten":"Giải phóng vùng mỏ năm 1955 và thành lập tỉnh Quảng Ninh","doan":["Ngày 31/3/1947, liên tỉnh Quảng Hồng được lập để thống nhất chỉ đạo kháng chiến chống Pháp. Ngày 22/4/1955, bộ đội ta tiếp quản Quảng Yên, Cửa Ông, Cẩm Phả; ngày 24/4, người lính viễn chinh Pháp cuối cùng rời bến Bài Cháy; ngày 25/4, quân dân mít tinh mừng giải phóng tại thị xã Hòn Gai.","Ngày 30/10/1963, Quốc hội ra nghị quyết thành lập tỉnh Quảng Ninh trên cơ sở hợp nhất tỉnh Hải Ninh và khu Hồng Quảng, rộng 8.239 km². Tỉnh chính thức hoạt động từ ngày 1/1/1964.","Từ ngày 5/8/1964, máy bay và tàu chiến Mỹ ném bom, bắn phá Quảng Ninh. Với khẩu hiệu \"Tay búa tay súng\", \"Tay cày tay súng\", nhân dân vừa sản xuất vừa chiến đấu."],"ghinho":"Tên Quảng Ninh có từ năm 1963, ghép từ Hồng Quảng và Hải Ninh.","nguon":[{"t":"Quảng Ninh","u":"https://vi.wikipedia.org/wiki/Quảng_Ninh"}],"hinh":"images/que-11-ai.jpg","hinhghi":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo thông tin trên Wikipedia, không phải ảnh tư liệu.","mota":"Ngày 31/3/1947, liên tỉnh Quảng Hồng được lập để thống nhất chỉ đạo kháng chiến chống Pháp. Ngày 22/4/1955, bộ đội ta tiếp quản Quảng Yên, Cửa Ông, Cẩm Phả; ngày 24/4, người lính viễn chinh Pháp cuối cùng rời bến Bài Cháy; ngày 25/4, quân dân mít tinh mừng giải phóng tại thị xã Hòn Gai. Ngày 30/10/1963, Quốc hội ra nghị quyết thành lập tỉnh Quảng Ninh trên cơ sở hợp nhất tỉnh Hải Ninh và khu Hồng Quảng, rộng 8.239 km². Tỉnh chính thức hoạt động từ ngày 1/1/1964. Từ ngày 5/8/1964, máy bay và tàu chiến Mỹ ném bom, bắn phá Quảng Ninh. Với khẩu hiệu \"Tay búa tay súng\", \"Tay cày tay súng\", nhân dân vừa sản xuất vừa chiến đấu."},
+ hoi:[
+  {"lv":"B","q":"Lời kêu gọi toàn quốc kháng chiến được ra vào thời gian nào?","a":["Tối 19/12/1946","Ngày 2/9/1945","Ngày 7/5/1954","Ngày 30/4/1975"],"d":0,"g":"Bài 14: tối 19/12/1946."},
+  {"lv":"B","q":"Chiến dịch Điện Biên Phủ kết thúc thắng lợi ngày nào?","a":["7/5/1954","13/3/1954","19/12/1946","30/4/1975"],"d":0,"g":"Bài 15: ngày 7/5/1954."},
+  {"lv":"B","q":"Phong trào Đồng khởi tiêu biểu ở đâu?","a":["Bến Tre","Hà Nội","Điện Biên Phủ","Châu Đốc"],"d":0,"g":"Bài 16: tiêu biểu là cuộc Đồng khởi ở Bến Tre."},
+  {"lv":"B","q":"Tỉnh cuối cùng ở miền Nam được giải phóng (ngày 2/5/1975) là tỉnh nào?","a":["Châu Đốc","Bến Tre","Huế","Đà Nẵng"],"d":0,"g":"Bài 17: ngày 2/5, Châu Đốc là tỉnh cuối cùng ở miền Nam được giải phóng."},
+  {"lv":"H","q":"Đường lối kháng chiến chống thực dân Pháp là gì?","a":["Toàn dân, toàn diện, trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ của quốc tế","Chỉ dựa vào viện trợ bên ngoài","Đánh nhanh, kết thúc trong vài tháng","Chỉ đánh ở các thành phố"],"d":0,"g":"Bài 14: toàn dân, toàn diện, trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ của quốc tế."},
+  {"lv":"H","q":"Chiến thắng Điện Biên Phủ có ý nghĩa gì?","a":["Đập tan Kế hoạch Na-va, làm xoay chuyển cục diện chiến tranh ở Đông Dương","Kết thúc kháng chiến chống Mỹ","Thống nhất đất nước về mặt nhà nước","Mở đầu toàn quốc kháng chiến"],"d":0,"g":"Bài 15: đập tan Kế hoạch Na-va và làm xoay chuyển cục diện chiến tranh ở Đông Dương."},
+  {"lv":"V","q":"Vì sao trận 12 ngày đêm cuối năm 1972 được coi như trận “Điện Biên Phủ trên không”?","a":["Quân dân miền Bắc đánh bại hoàn toàn cuộc tập kích bằng máy bay B52, buộc Mỹ kí Hiệp định Pa-ri","Vì trận đánh diễn ra ở Điện Biên Phủ","Vì trận đánh diễn ra năm 1954","Vì Mỹ thắng trên không"],"d":0,"g":"Bài 17: quân dân miền Bắc đánh bại hoàn toàn cuộc tập kích chiến lược bằng B52, buộc Mỹ trở lại bàn hội nghị và kí Hiệp định Pa-ri."},
+  {"lv":"V","q":"Thắng lợi của cuộc Tổng tiến công và nổi dậy Xuân 1975 có ý nghĩa gì?","a":["Kết thúc 21 năm kháng chiến chống Mỹ và 30 năm chiến tranh giải phóng dân tộc","Chấm dứt thời kì Bắc thuộc","Khai sinh nước Việt Nam Dân chủ Cộng hòa","Mở đầu công cuộc Đổi mới"],"d":0,"g":"Bài 17: kết thúc 21 năm kháng chiến chống Mỹ, cứu nước và 30 năm chiến tranh giải phóng dân tộc, mở ra kỉ nguyên mới."},
+  {"ds":1,"q":"Đọc tư liệu: “Ngày 30/4/1975, xe tăng Quân Giải phóng tiến vào Dinh Độc Lập; 11 giờ 30 phút, lá cờ cách mạng tung bay trên nóc dinh, báo hiệu sự toàn thắng của Chiến dịch Hồ Chí Minh.”","y":[["Lá cờ cách mạng tung bay trên nóc Dinh Độc Lập lúc 11 giờ 30 phút.",true],["Chiến dịch Hồ Chí Minh bắt đầu ngày 26/4/1975.",true],["Sự kiện này diễn ra năm 1954.",false],["Châu Đốc được giải phóng trước ngày 30/4/1975.",false]],"g":"Chiến dịch bắt đầu ngày 26/4; Châu Đốc được giải phóng ngày 2/5/1975 (Bài 17)."},
+  {"tl":1,"q":"Hiệp định Giơ-ne-vơ về lập lại hòa bình ở Đông Dương được kí kết năm nào? (ghi số)","d":"1954","g":"Năm 1954."}]},
+
+{id:12, ten:"Việt Nam 1975 – nay", moc:"1986", khoang:"Năm 1975 – nay", lop:"9", mau:"#0e7c6b", hinh:"sao",
+ canh:[
+  {"moc":"Năm 1976","tieu":"Thống nhất đất nước","loi":"Năm 1976, Quốc hội khóa VI quyết định lấy tên nước là Cộng hòa xã hội chủ nghĩa Việt Nam."},
+  {"moc":"Năm 1986","tieu":"Công cuộc Đổi mới","loi":"Tháng 12 năm 1986, Đại hội VI của Đảng đề ra đường lối Đổi mới đất nước."},
+  {"moc":"Năm 1995","tieu":"Gia nhập ASEAN","loi":"Năm 1995, Việt Nam bình thường hóa quan hệ ngoại giao với Mỹ và gia nhập Hiệp hội các quốc gia Đông Nam Á (ASEAN)."},
+  {"moc":"Cuối năm 2021","tieu":"Hội nhập quốc tế","loi":"Đến cuối năm 2021, Việt Nam có quan hệ ngoại giao với gần 200 quốc gia và vùng lãnh thổ."}],
+ chot:"Từ năm 1986, Việt Nam đổi mới toàn diện và hội nhập quốc tế chủ động, tích cực.",
+ chungcu:[
+  {"loai":"Tư liệu","ten":"Quốc hội khóa VI (1976)","mota":"Từ ngày 24/6 đến ngày 3/7/1976, Quốc hội khóa VI họp kì đầu tiên tại Hà Nội, quyết định tên nước là Cộng hòa xã hội chủ nghĩa Việt Nam, Quốc kì là cờ đỏ sao vàng, Quốc ca là bài Tiến quân ca, Thủ đô là Hà Nội; Sài Gòn – Gia Định đổi tên là Thành phố Hồ Chí Minh.","hinh":"images/cc-12-1-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 9, bài 20, không phải ảnh tư liệu."},
+  {"loai":"Tư liệu","ten":"Đường lối Đổi mới","mota":"Đại hội VI của Đảng (tháng 12/1986) đề ra đường lối Đổi mới: đổi mới toàn diện, lấy đổi mới kinh tế làm trọng tâm.","hinh":"images/cc-12-2-ai.jpg","nguon":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo mô tả trong SGK Lịch sử và Địa lí lớp 9, bài 20, không phải ảnh tư liệu."},
+  {"loai":"Bản đồ","ten":"Việt Nam hội nhập","mota":"Năm 1995, Việt Nam bình thường hóa quan hệ ngoại giao với Mỹ và gia nhập ASEAN. Đến cuối năm 2021, Việt Nam có quan hệ ngoại giao với gần 200 quốc gia và vùng lãnh thổ.","hinh":"images/cc-12-3.jpg","nguon":"Hình minh họa, dựng lại theo mô tả trong SGK Lịch sử và Địa lí lớp 9, bài 20, không phải ảnh tư liệu."}],
+ nhanxet:[
+  {"t":"Sau khi thống nhất, Việt Nam đổi mới toàn diện và hội nhập quốc tế chủ động, tích cực.","dung":true,"g":"Đúng. Thống nhất về mặt nhà nước (chứng cứ 1), Đổi mới (chứng cứ 2) và hội nhập (chứng cứ 3) cho thấy điều đó."},
+  {"t":"Việt Nam bắt đầu Đổi mới từ năm 1976.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 2: Đổi mới được đề ra tại Đại hội VI, tháng 12/1986."},
+  {"t":"Đến nay, Việt Nam chỉ có quan hệ ngoại giao với các nước Đông Nam Á.","dung":false,"g":"Chưa đúng. Hãy xem lại chứng cứ 3: gần 200 quốc gia và vùng lãnh thổ."}],
+ que:{"ten":"Vịnh Hạ Long, di sản thế giới","doan":["Ngày 17/12/1994, tại Phuket (Thái Lan), Ủy ban Di sản Thế giới công nhận vịnh Hạ Long là di sản thiên nhiên thế giới về giá trị thẩm mĩ. Ngày 2/12/2000, tại Cairns (Úc), vịnh được công nhận lần thứ hai về giá trị địa chất, địa mạo.","Thành phố Hạ Long được thành lập ngày 27/12/1993 từ thị xã Hồng Gai. Cầu Bãi Cháy, cầu dây văng một mặt phẳng dây nối Hồng Gai với Bãi Cháy, thông xe ngày 2/12/2006.","Năm 2025, quần thể Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc, gồm cả bãi cọc Yên Giang và Thái miếu nhà Trần, được UNESCO công nhận là di sản văn hóa thế giới. Theo Wikipedia, từ ngày 1/9/2026, tỉnh Quảng Ninh trở thành thành phố Quảng Ninh."],"ghinho":"Quê em nay có cả di sản thiên nhiên và di sản văn hóa thế giới.","nguon":[{"t":"Vịnh Hạ Long","u":"https://vi.wikipedia.org/wiki/Vịnh_Hạ_Long"},{"t":"Cầu Bãi Cháy","u":"https://vi.wikipedia.org/wiki/Cầu_Bãi_Cháy"},{"t":"Khu di tích nhà Trần tại Đông Triều","u":"https://vi.wikipedia.org/wiki/Khu_di_tích_nhà_Trần_tại_Đông_Triều"},{"t":"Quảng Ninh","u":"https://vi.wikipedia.org/wiki/Quảng_Ninh"}],"hinh":"images/que-12-ai.jpg","hinhghi":"Ảnh tạo bằng trí tuệ nhân tạo (Google Flow), dựng theo thông tin trên Wikipedia, không phải ảnh tư liệu.","mota":"Ngày 17/12/1994, tại Phuket (Thái Lan), Ủy ban Di sản Thế giới công nhận vịnh Hạ Long là di sản thiên nhiên thế giới về giá trị thẩm mĩ. Ngày 2/12/2000, tại Cairns (Úc), vịnh được công nhận lần thứ hai về giá trị địa chất, địa mạo. Thành phố Hạ Long được thành lập ngày 27/12/1993 từ thị xã Hồng Gai. Cầu Bãi Cháy, cầu dây văng một mặt phẳng dây nối Hồng Gai với Bãi Cháy, thông xe ngày 2/12/2006. Năm 2025, quần thể Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc, gồm cả bãi cọc Yên Giang và Thái miếu nhà Trần, được UNESCO công nhận là di sản văn hóa thế giới. Theo Wikipedia, từ ngày 1/9/2026, tỉnh Quảng Ninh trở thành thành phố Quảng Ninh."},
+ hoi:[
+  {"lv":"B","q":"Năm 1976, Quốc hội quyết định lấy tên nước là gì?","a":["Cộng hòa xã hội chủ nghĩa Việt Nam","Việt Nam Dân chủ Cộng hòa","Đại Việt","Đại Nam"],"d":0,"g":"Bài 20: Quốc hội khóa VI quyết định lấy tên nước là Cộng hòa xã hội chủ nghĩa Việt Nam."},
+  {"lv":"B","q":"Quốc ca của nước Cộng hòa xã hội chủ nghĩa Việt Nam là bài nào?","a":["Tiến quân ca","Hịch tướng sĩ","Bình Ngô đại cáo","Chiếu dời đô"],"d":0,"g":"Bài 20: Quốc ca là bài Tiến quân ca."},
+  {"lv":"B","q":"Đường lối Đổi mới được đề ra lần đầu tiên tại Đại hội nào của Đảng?","a":["Đại hội VI (tháng 12/1986)","Đại hội IV","Đại hội V","Đại hội VII"],"d":0,"g":"Bài 20: tại Đại hội đại biểu toàn quốc lần thứ VI (tháng 12/1986)."},
+  {"lv":"B","q":"Việt Nam gia nhập ASEAN năm nào?","a":["1995","1976","1986","2021"],"d":0,"g":"Bài 20: năm 1995."},
+  {"lv":"H","q":"Trọng tâm của đường lối Đổi mới là gì?","a":["Đổi mới kinh tế","Đổi mới quân đội","Đổi mới kinh đô","Đổi mới chữ viết"],"d":0,"g":"Bài 20: đổi mới toàn diện, lấy đổi mới kinh tế làm trọng tâm."},
+  {"lv":"H","q":"Việc thống nhất đất nước về mặt nhà nước năm 1976 đáp ứng điều gì?","a":["Nguyện vọng của nhân dân cả nước","Yêu cầu của nước ngoài","Điều kiện gia nhập ASEAN","Yêu cầu của Đại hội VI"],"d":0,"g":"Bài 20: đáp ứng nguyện vọng của nhân dân cả nước: “Nước Việt Nam là một, dân tộc Việt Nam là một”."},
+  {"lv":"V","q":"Theo sách giáo khoa, hội nhập quốc tế của Việt Nam diễn ra như thế nào?","a":["Chủ động, tích cực","Bị động, chậm chạp","Chỉ với một vài nước láng giềng","Chưa bắt đầu"],"d":0,"g":"Bài 20: hội nhập quốc tế diễn ra chủ động, tích cực."},
+  {"lv":"V","q":"Sắp xếp các sự kiện theo đúng trình tự thời gian.","a":["Quốc hội khóa VI họp kì đầu tiên → Đường lối Đổi mới được đề ra → Việt Nam gia nhập ASEAN","Việt Nam gia nhập ASEAN → Đường lối Đổi mới được đề ra → Quốc hội khóa VI họp kì đầu tiên","Đường lối Đổi mới được đề ra → Việt Nam gia nhập ASEAN → Quốc hội khóa VI họp kì đầu tiên","Đường lối Đổi mới được đề ra → Quốc hội khóa VI họp kì đầu tiên → Việt Nam gia nhập ASEAN"],"d":0,"g":"Năm 1976, tháng 12/1986, năm 1995."},
+  {"ds":1,"q":"Đọc tư liệu: “Năm 1995, Việt Nam bình thường hóa quan hệ ngoại giao với Mỹ và gia nhập Hiệp hội các quốc gia Đông Nam Á (ASEAN).”","y":[["Năm 1995, Việt Nam gia nhập Hiệp hội các quốc gia Đông Nam Á.",true],["Cùng năm 1995, Việt Nam bình thường hóa quan hệ ngoại giao với Mỹ.",true],["Việt Nam gia nhập ASEAN trước khi đề ra đường lối Đổi mới.",false],["ASEAN là tổ chức của các nước châu Âu.",false]],"g":"Đổi mới đề ra năm 1986, gia nhập ASEAN năm 1995; ASEAN là Hiệp hội các quốc gia Đông Nam Á (Bài 20)."},
+  {"tl":1,"q":"Thành phố Sài Gòn – Gia Định được đổi tên là Thành phố Hồ Chí Minh vào năm nào? (ghi số)","d":"1976","g":"Năm 1976, theo quyết định của Quốc hội khóa VI."}]}
+];
+const LANG = [
+ {"id":"lop6","ten":"Lớp 6","ben":[1,2,3]},
+ {"id":"lop7","ten":"Lớp 7","ben":[4,5,6,7]},
+ {"id":"lop8","ten":"Lớp 8","ben":[8,9]},
+ {"id":"lop9","ten":"Lớp 9","ben":[10,11,12]},
+ {"id":"ngoaixam","ten":"Chống giặc ngoại xâm","ben":[3,4,5,6,7,8,9,11]},
+ {"id":"trieudai","ten":"Các triều đại phong kiến","ben":[4,5,6,7,8,9]}
+];
+if (typeof module!=='undefined') module.exports={BEN,LANG};
+</script><script>
+{
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='4000nam-v1';
+let st={done:{},wrong:{},lop:false};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LV={B:'Biết',H:'Hiểu',V:'Vận dụng'};
+let lens=null, timerId=null, playTimer=null;
+const stopAll=()=>{document.body.classList.remove('athome');clearTimeout(playTimer);try{speechSynthesis.cancel()}catch(e){}clearInterval(timerId);document.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(e){}})};
+document.body.classList.toggle('lop',!!st.lop);
+
+/* ---------- illustrations ---------- */
+const ILL={
+da:`<path d="M120 250 L200 120 L260 135 L235 270 Z" fill="#cfc6b2"/><path d="M200 120 L260 135 L250 160 L205 150Z" fill="#efe9da"/><path d="M120 250 L235 270 L230 285 L125 268Z" fill="#8e8574"/><ellipse cx="190" cy="300" rx="110" ry="14" fill="rgba(0,0,0,.25)"/>`,
+trong:`<circle cx="190" cy="190" r="125" fill="#c99a3b"/><circle cx="190" cy="190" r="112" fill="none" stroke="#7a5a1c" stroke-width="3"/><circle cx="190" cy="190" r="80" fill="none" stroke="#7a5a1c" stroke-width="3"/><circle cx="190" cy="190" r="48" fill="none" stroke="#7a5a1c" stroke-width="2"/><path d="M190 160 L198 182 L220 190 L198 198 L190 220 L182 198 L160 190 L182 182Z" fill="#f3d58a"/><g fill="#7a5a1c">${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4,x=190+96*Math.cos(a),y=190+96*Math.sin(a);return `<path d="M${x-8} ${y} q8 -10 16 0 q-8 4 -16 0z"/>`}).join('')}</g>`,
+coc:`<rect x="0" y="150" width="380" height="230" fill="#0b4743"/><path d="M0 180 q95 -18 190 0 t190 0 v20 H0z" fill="#16706a"/>${[40,85,130,175,220,265,310].map((x,i)=>`<path d="M${x} ${330} L${x+10} ${200+(i%2)*14} L${x+20} 330Z" fill="#6b4423"/><path d="M${x+6} ${214+(i%2)*14} L${x+10} ${200+(i%2)*14} L${x+14} ${214+(i%2)*14}Z" fill="#c9c9c9"/>`).join('')}<path d="M70 170 l70 0 l-12 18 l-46 0z" fill="#3a2a1a"/><path d="M104 120 v50" stroke="#3a2a1a" stroke-width="3"/><path d="M106 122 l32 18 l-32 12z" fill="#e8e1cf"/>`,
+co:`<path d="M120 70 V320" stroke="#5a3d1e" stroke-width="8" stroke-linecap="round"/><path d="M124 78 C190 60 230 110 300 88 V200 C230 222 190 172 124 190Z" fill="#c2321b"/><path d="M210 112 l9 26 h27 l-22 16 l8 26 l-22 -16 l-22 16 l8 -26 l-22 -16 h27z" fill="#f6d24b"/><ellipse cx="125" cy="325" rx="60" ry="10" fill="rgba(0,0,0,.25)"/>`,
+rong:`<path d="M60 250 C100 150 160 300 200 200 S300 120 320 190" fill="none" stroke="#f0c75e" stroke-width="22" stroke-linecap="round"/><path d="M60 250 C100 150 160 300 200 200 S300 120 320 190" fill="none" stroke="#b07a1e" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/><circle cx="322" cy="186" r="20" fill="#f0c75e"/><circle cx="328" cy="180" r="4" fill="#3a2a1a"/><path d="M338 176 l26 -14 M336 192 l26 6" stroke="#f0c75e" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="110" r="30" fill="#f6e7b8" opacity=".8"/>`,
+kiem:`<path d="M190 60 L204 230 L176 230Z" fill="#dfe6ea"/><path d="M190 60 L204 230 L190 230Z" fill="#aab6bd"/><rect x="150" y="228" width="80" height="14" rx="6" fill="#b07a1e"/><rect x="182" y="242" width="16" height="60" rx="4" fill="#5a3d1e"/><circle cx="190" cy="310" r="12" fill="#b07a1e"/><path d="M60 330 Q190 300 320 330 V380 H60Z" fill="#1d5a3a"/>`,
+ngua:`<path d="M90 260 C100 190 170 170 230 180 L270 130 L300 140 L285 190 C300 230 290 260 270 270 L262 320 L246 320 L246 276 L150 276 L144 320 L128 320 L124 270 C104 272 92 268 90 260Z" fill="#6b4423"/><path d="M270 130 L262 112 L280 124Z" fill="#6b4423"/><path d="M232 180 C250 160 262 150 270 132" stroke="#2b1a0e" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="282" cy="146" r="3" fill="#fff"/><path d="M60 330 H330" stroke="rgba(255,255,255,.4)" stroke-width="3"/>`,
+tau:`<path d="M60 240 H320 L292 290 H90Z" fill="#2b2b2b"/><rect x="140" y="170" width="110" height="70" fill="#4a4a4a"/><rect x="180" y="120" width="26" height="54" fill="#7a2a1a"/><path d="M190 110 q-10 -30 20 -40 q30 -10 20 -30" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="10" stroke-linecap="round"/><path d="M0 290 q95 -16 190 0 t190 0 V380 H0Z" fill="#0b4743"/>`,
+sao:`<circle cx="190" cy="190" r="120" fill="#c2321b"/><path d="M190 100 l22 64 h68 l-55 40 l21 66 l-56 -40 l-56 40 l21 -66 l-55 -40 h68z" fill="#f6d24b"/>`
+};
+const illus=(k)=>`<svg viewBox="0 0 380 380" role="img" aria-hidden="true">${ILL[k]||ILL.co}</svg>`;
+
+/* ---------- river (home) ---------- */
+const KS={1:"Người tối cổ → đồ đồng",2:"TK VII TCN – 179 TCN",3:"179 TCN – 938",4:"939 – 1009",5:"1009 – 1225",6:"1226 – 1407",7:"1418 – 1527",8:"1527 – cuối TK XVIII",9:"1802 – đầu TK XX",10:"1918 – 1945",11:"1945 – 1975",12:"1975 – nay"};
+function wrapLine(t,n){const w=t.split(' '),out=[];let cur='';for(const x of w){if(cur&&(cur+' '+x).length>n){out.push(cur);cur=x}else cur=cur?cur+' '+x:x}if(cur)out.push(cur);return out}
+let rvZoom=1;
+function riverSVG(){
+  const per=innerWidth<640?2:3,W=per===2?720:1100,gap=per===2?320:350,x0=200,rh=215,rows=Math.ceil(BEN.length/per),H=rows*rh+20,pts=[],mid=W/2,cut=per===2?15:18;
+  BEN.forEach((b,i)=>{const r=Math.floor(i/per),c=i%per,cc=r%2?per-1-c:c;pts.push([x0+cc*gap,100+r*rh])});
+  let d=`M${pts[0][0]-110} ${pts[0][1]}`;
+  pts.forEach((p,i)=>{if(i===0){d+=` L${p[0]} ${p[1]}`;return}const q=pts[i-1];if(q[1]===p[1])d+=` L${p[0]} ${p[1]}`;else{const x=q[0]>mid?q[0]+175:q[0]-175;d+=` C${x} ${q[1]} ${x} ${p[1]} ${p[0]} ${p[1]}`}});
+  const last=pts[pts.length-1];d+=` L${last[0]+(last[0]>mid?110:-110)} ${last[1]}`;
+  const on=lens?LANG.find(l=>l.id===lens).ben:null;
+  const halo='paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round';
+  const nodes=BEN.map((b,i)=>{const [x,y]=pts[i],dim=on&&!on.includes(b.id),done=st.done[b.id];
+    const ln=wrapLine(b.ten,cut).slice(0,3),ty=y+62;
+    const lab=ln.map((l,k)=>`<tspan x="${x}" y="${ty+k*26}">${esc(l)}</tspan>`).join('');
+    const ky=ty+ln.length*26+2;
+    return `<g class="rv-node${b.id===NXT()?' nxt':''}" tabindex="0" role="button" data-ben="${b.id}" aria-label="Bến ${b.id}: ${esc(b.ten)}. Mốc tiêu biểu: ${esc(b.moc)}. Khoảng thời gian: ${esc(KS[b.id]||b.khoang)}" opacity="${dim?.28:1}">
+    <circle class="ring" cx="${x}" cy="${y}" r="34" fill="${done?'var(--river)':'var(--card)'}" stroke="${b.mau}" stroke-width="7"/>
+    <text x="${x}" y="${y+9}" text-anchor="middle" style="font:800 26px 'Be Vietnam Pro',sans-serif;fill:${done?'#fff':'var(--ink)'}">${b.id}</text>
+    <text class="rv-moc" x="${x}" y="${y-48}" text-anchor="middle" style="${halo}">★ ${esc(b.moc)}</text>
+    <text class="rv-label" text-anchor="middle" style="${halo}">${lab}</text>
+    <text class="rv-khoang" x="${x}" y="${ky}" text-anchor="middle" style="${halo}">${esc(KS[b.id]||b.khoang)}</text></g>`}).join('');
+  return `<div id="rvwrap"><svg id="river" viewBox="0 0 ${W} ${H}" style="width:${rvZoom*100}%" aria-label="Dòng sông thời gian 12 bến"><path d="${d}" fill="none" stroke="var(--riv2)" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="var(--river)" stroke-width="6" stroke-dasharray="2 18" stroke-linecap="round"/>${nodes}</svg></div>`;
+}
+function NXT(){const b=BEN.find(b=>!st.done[b.id]);return b?b.id:0}
+function home(){
+  stopAll();document.body.classList.add('athome');
+  const n=Object.keys(st.done).length,w=Object.keys(st.wrong).length;
+  app.innerHTML=`<section class="band"><div class="wrap">
+  <div class="row" style="justify-content:space-between"><h2>Dòng sông thời gian</h2><p class="note">Đã học ${n}/12 bến</p></div>
+  <div class="prog" aria-hidden="true"><i style="width:${n/12*100}%"></i></div>
+  <div class="rvkey note"><span><b>★ Số đỏ</b>: mốc tiêu biểu của bến</span><span>Chữ xám: khoảng thời gian của bến</span>
+  <span class="row" style="gap:6px;margin-left:auto"><button id="zIn" aria-label="Phóng to dòng sông">Phóng to +</button><button id="zOut" aria-label="Thu nhỏ dòng sông">Thu nhỏ −</button><button id="zFit">Vừa khung</button></span></div>
+  ${riverSVG()}
+  <h3 style="margin-top:8px">Lăng kính theo lớp và chủ đề</h3>
+  <p class="note">Chọn một lớp hoặc một chủ đề để làm nổi các bến liên quan.</p>
+  <div class="row" id="lenses">${LANG.map(l=>`<button class="lens ${lens===l.id?'on':''}" data-lens="${l.id}">${esc(l.ten)}</button>`).join('')}</div>
+  </div></section>
+  <section class="band" style="background:var(--riv2)"><div class="wrap grid3">
+   <div class="card"><h3>Đề ôn tập</h3><p>Chọn ôn cả 4 lớp hoặc từng lớp 6, 7, 8, 9. Đề gồm câu nhiều lựa chọn và câu Đúng/Sai lấy ngẫu nhiên từ các bến, có tính giờ, chấm thang điểm 10.</p><button class="red" id="goExam">Làm đề ôn tập</button></div>
+   <div class="card"><h3>Sổ tay ôn lại</h3><p>${w?`Có ${w} câu bạn đã làm sai, cần ôn lại.`:'Chưa có câu sai nào. Câu làm sai sẽ được gom vào đây.'}</p><button id="goBook" ${w?'':'disabled'}>Ôn câu sai</button></div>
+   <div class="card"><h3>Chế độ trên lớp</h3><p>Chữ to hơn; khi chọn nhận xét, đáp án chỉ hiện khi thầy cô bấm “Mở giải thích”.</p><button id="tgLop" class="${st.lop?'pri':''}">${st.lop?'Đang bật, bấm để tắt':'Bật chế độ trên lớp'}</button></div>
+  </div><div class="wrap" style="margin-top:14px"><button id="reset">Xoá tiến độ học trên máy này</button></div></section>`;
+  app.querySelectorAll('.rv-node').forEach(g=>{const go=()=>openBen(+g.dataset.ben);g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+  app.querySelectorAll('[data-lens]').forEach(b=>b.onclick=()=>{lens=lens===b.dataset.lens?null:b.dataset.lens;home()});
+  const setZ=z=>{rvZoom=Math.min(2.5,Math.max(1,z));const r=$('#river');if(r)r.style.width=(rvZoom*100)+'%'};
+  $('#zIn').onclick=()=>setZ(rvZoom+.5);$('#zOut').onclick=()=>setZ(rvZoom-.5);$('#zFit').onclick=()=>setZ(1);
+  $('#goExam').onclick=exam; $('#goBook').onclick=book;
+  $('#tgLop').onclick=()=>{st.lop=!st.lop;save();document.body.classList.toggle('lop',st.lop);home()};
+  $('#reset').onclick=()=>{const b=$('#reset');if(b.dataset.c){st={done:{},wrong:{},lop:st.lop};save();home()}else{b.dataset.c=1;b.textContent='Bấm lần nữa để xoá hẳn'}};
+  if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+}
+
+/* ---------- a stop ---------- */
+let cur=null, step='canh';
+function openBen(id,s){cur=BEN.find(b=>b.id===id);step=s||'canh';stopAll();try{history.replaceState(null,'','#ben-'+id)}catch(e){}renderBen();window.scrollTo(0,0)}
+function renderBen(){
+  stopAll();
+  const b=cur, tabs=[['canh','1. Hoạt cảnh'],['chung','2. Chứng cứ'],['hoi','3. Câu hỏi']].concat(b.que?[['que','4. Lúc ấy, ở quê em']]:[]);
+  app.innerHTML=`<section class="band"><div class="wrap">
+   <div class="row topnav" style="justify-content:space-between"><button id="back">← Dòng sông</button><span class="note">Lớp ${esc(b.lop)} · ${esc(b.khoang)}</span></div>
+   <h2 style="margin:14px 0 4px;color:${b.mau}">Bến ${b.id}. ${esc(b.ten)}</h2>
+   <div class="steps" role="tablist">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${k===step}" class="${k===step?'on':''}" data-step="${k}">${t}</button>`).join('')}</div>
+   <div id="body" style="margin-top:16px"></div>
+   <div class="row" style="justify-content:space-between;margin-top:22px">
+    <button id="prevB" ${b.id===1?'disabled':''}>← Bến ${b.id-1||''}</button><button id="nextB" ${b.id===12?'disabled':''}>Bến ${b.id<12?b.id+1:''} →</button></div>
+  </div></section>`;
+  $('#back').onclick=home;
+  $('#prevB').onclick=()=>openBen(b.id-1);$('#nextB').onclick=()=>openBen(b.id+1);
+  app.querySelectorAll('[data-step]').forEach(x=>x.onclick=()=>{step=x.dataset.step;renderBen()});
+  ({canh:vCanh,chung:vChung,hoi:vHoi,que:vQue})[step]();
+}
+function viVoice(){try{return speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang))}catch(e){return null}}
+function vCanh(){
+  const b=cur,body=$('#body');let i=0,playing=false,voice=true;
+  const vf='video/ben-'+String(b.id).padStart(2,'0')+'.mp4';
+  body.innerHTML=`<div class="card vbox"><h3 style="margin:0 0 10px">Video hoạt hình · Bến ${b.id}</h3>
+   <video id="bVid" controls preload="metadata" playsinline src="${vf}" poster="${esc(((b.chungcu||[])[0]||{}).hinh||'')}"></video>
+   <p class="note" style="margin:8px 0 0">Video có lời đọc và phụ đề, soạn theo sách giáo khoa Lịch sử và Địa lí lớp ${esc(b.lop)}. Xem xong, bạn có thể chạy hoạt cảnh tóm tắt bên dưới.</p></div>
+   <h3 style="margin:18px 0 10px">Hoạt cảnh tóm tắt</h3>
+   <div class="stage" id="stage" aria-live="polite"></div>
+   <div class="row" style="justify-content:center;margin-top:12px">
+    <button id="cPrev" aria-label="Cảnh trước">◀</button><button class="pri" id="cPlay">▶ Phát hoạt cảnh</button><button id="cNext" aria-label="Cảnh sau">▶▶</button>
+    <label class="row" style="gap:6px"><input type="checkbox" id="cVoice" checked style="width:22px;height:22px"> Đọc lời</label></div>
+   <p class="note" id="vNote" style="text-align:center"></p>`;
+  const stage=$('#stage'),n=b.canh.length+1;
+  const draw=()=>{const last=i===b.canh.length,c=last?{moc:b.moc,tieu:'Câu chốt',loi:b.chot}:b.canh[i];
+    stage.style.background=`linear-gradient(170deg,${b.mau},#0b2e2c)`;
+    stage.innerHTML=`<div class="bar">${Array.from({length:n},(_,k)=>`<i class="${k<=i?'done':''}"></i>`).join('')}</div><span class="tag">Hoạt cảnh · ${i+1}/${n}</span>
+    <div class="mocbig fade">${esc(c.moc)}</div><div class="ttl fade">${esc(c.tieu)}</div>${illus(b.hinh)}<div class="sub fade">${esc(c.loi)}</div>`};
+  const speak=(t,done)=>{const v=viVoice();if(!voice||!v||!window.speechSynthesis){playTimer=setTimeout(done,Math.max(4500,t.length*70));return}
+    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=1;u.onend=()=>{playTimer=setTimeout(done,700)};u.onerror=()=>{playTimer=setTimeout(done,3000)};speechSynthesis.speak(u)}catch(e){playTimer=setTimeout(done,5000)}};
+  const run=()=>{draw();if(!playing)return;const last=i===b.canh.length,t=last?b.chot:b.canh[i].loi;
+    speak(t,()=>{if(!playing)return;if(i<b.canh.length){i++;run()}else{playing=false;$('#cPlay').textContent='↻ Xem lại';st.done[b.id]=st.done[b.id]||'canh';save()}})};
+  const stopPlay=()=>{playing=false;clearTimeout(playTimer);try{speechSynthesis.cancel()}catch(e){}};
+  $('#cPlay').onclick=()=>{try{$('#bVid').pause()}catch(e){}if(playing){stopPlay();$('#cPlay').textContent='▶ Phát tiếp';return}if(i===b.canh.length&&$('#cPlay').textContent.startsWith('↻'))i=0;playing=true;$('#cPlay').textContent='⏸ Tạm dừng';run()};
+  $('#cPrev').onclick=()=>{stopPlay();$('#cPlay').textContent='▶ Phát tiếp';i=Math.max(0,i-1);draw()};
+  $('#cNext').onclick=()=>{stopPlay();$('#cPlay').textContent='▶ Phát tiếp';i=Math.min(b.canh.length,i+1);draw()};
+  $('#cVoice').onchange=e=>{voice=e.target.checked;if(!voice)try{speechSynthesis.cancel()}catch(e){}};
+  const bv=$('#bVid');if(bv){bv.onplay=()=>{if(playing){stopPlay();$('#cPlay').textContent='▶ Phát tiếp'}};bv.onended=()=>{st.done[b.id]=st.done[b.id]||'canh';save()};
+    bv.onerror=()=>{const p=bv.parentNode.querySelector('.note');if(p)p.textContent='Chưa tải được video. Bạn kiểm tra kết nối mạng rồi mở lại bến này nhé.'}}
+  const note=()=>{$('#vNote').textContent=viVoice()?'Máy có giọng đọc tiếng Việt.':'Máy này chưa có giọng đọc tiếng Việt, hoạt cảnh vẫn tự chạy, bạn đọc phụ đề nhé.'};
+  note();try{speechSynthesis.onvoiceschanged=note}catch(e){}
+  draw();
+}
+function vChung(){
+  const b=cur,body=$('#body'),opts=shuffle(b.nhanxet);
+  body.innerHTML=`<p>Xem kĩ ba mảnh chứng cứ, rồi chọn nhận xét đúng nhất, như một nhà sử học.</p>
+  <div class="grid3">${b.chungcu.map((c,k)=>`<div class="card ev">${c.hinh?`<figure><img src="${esc(c.hinh)}" alt="${esc('Hình minh họa: '+c.ten)}" loading="lazy" width="960" height="540"><figcaption>${esc(c.nguon||'')}</figcaption></figure>`:''}<b class="k">Chứng cứ ${k+1} · ${esc(c.loai)}</b><h3>${esc(c.ten)}</h3><p>${esc(c.mota)}</p></div>`).join('')}</div>
+  <h3 style="margin-top:18px">Bạn rút ra nhận xét nào?</h3>
+  <div id="nx">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${'ABC'[k]}. ${esc(o.t)}</button>`).join('')}</div><div id="nxf"></div>`;
+  let picked=null;
+  const reveal=()=>{const o=opts[picked];app.querySelectorAll('#nx .opt').forEach((x,k)=>{x.classList.remove('pick');if(k===picked)x.classList.add(o.dung?'ok':'no')});
+    $('#nxf').innerHTML=`<div class="fb">${esc(o.g)}</div>${o.dung?`<button class="pri" id="toQ">Làm câu hỏi →</button>`:''}`;
+    if(o.dung){st.done[b.id]=st.done[b.id]==='hoi'?'hoi':'chung';save();$('#toQ').onclick=()=>{step='hoi';renderBen()}}};
+  app.querySelectorAll('#nx .opt').forEach(x=>x.onclick=()=>{picked=+x.dataset.k;
+    if(st.lop){app.querySelectorAll('#nx .opt').forEach(y=>y.classList.toggle('pick',y===x));$('#nxf').innerHTML=`<button class="pri" id="rv">Mở giải thích</button>`;$('#rv').onclick=reveal}else reveal()});
+}
+/* questions */
+function qid(b,i){return b.id+'-'+i}
+function qHTML(q,key){
+  if(q.ds)return `<div class="card" data-q="${key}"><p><span class="lv">Đúng/Sai</span></p><p><b>${esc(q.q)}</b></p>${q.y.map((y,k)=>`<div class="ds"><span>${'abcd'[k]}) ${esc(y[0])}</span><span class="tf"><button data-y="${k}" data-v="1">Đúng</button><button data-y="${k}" data-v="0">Sai</button></span></div>`).join('')}<button class="pri chk" style="margin-top:8px">Chấm câu này</button><div class="f"></div></div>`;
+  if(q.tl)return `<div class="card" data-q="${key}"><p><span class="lv">Trả lời ngắn</span></p><p><b>${esc(q.q)}</b></p><div class="row"><input type="text" inputmode="numeric" id="tl-${key}" aria-label="Câu trả lời"><button class="pri chk">Kiểm tra</button></div><div class="f"></div></div>`;
+  const ord=shuffle([0,1,2,3]);
+  return `<div class="card" data-q="${key}" data-ord="${ord.join('')}"><p><span class="lv">${LV[q.lv]}</span></p><p><b>${esc(q.q)}</b></p>${ord.map((k,j)=>`<button class="opt" data-a="${k}">${'ABCD'[j]}. ${esc(q.a[k])}</button>`).join('')}<div class="f"></div></div>`;
+}
+function bindQ(root,find,onResult){
+  root.querySelectorAll('[data-q]').forEach(card=>{
+    const key=card.dataset.q,q=find(key),f=card.querySelector('.f');
+    if(q.ds){const sel={};card.querySelectorAll('.tf button').forEach(btn=>btn.onclick=()=>{const y=btn.dataset.y;sel[y]=btn.dataset.v==='1';card.querySelectorAll(`.tf button[data-y="${y}"]`).forEach(z=>z.classList.toggle('sel',z===btn))});
+      card.querySelector('.chk').onclick=()=>{if(Object.keys(sel).length<4){f.innerHTML='<div class="fb">Bạn chọn Đúng hoặc Sai cho cả 4 ý nhé.</div>';return}
+        let c=0;q.y.forEach((y,k)=>{const ok=sel[k]===y[1];if(ok)c++;card.querySelectorAll(`.tf button[data-y="${k}"]`).forEach(z=>{z.disabled=true;if((z.dataset.v==='1')===y[1])z.classList.add('ok');else if(z.classList.contains('sel'))z.classList.add('no')})});
+        card.querySelector('.chk').disabled=true;const pts=[0,.1,.25,.5,1][c];f.innerHTML=`<div class="fb">Bạn đúng ${c}/4 ý. ${esc(q.g)}</div>`;onResult(key,c===4,pts)};return}
+    if(q.tl){const chk=card.querySelector('.chk'),inp=card.querySelector('input');const go=()=>{const v=inp.value.trim().replace(/\s/g,'');if(!v)return;const ok=v===q.d;inp.disabled=true;chk.disabled=true;f.innerHTML=`<div class="fb">${ok?'Chính xác!':'Chưa đúng. Đáp án: '+esc(q.d)+'.'} ${esc(q.g)}</div>`;onResult(key,ok,ok?.25:0)};chk.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};return}
+    card.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{const a=+o.dataset.a,ok=a===q.d;card.querySelectorAll('.opt').forEach(z=>{z.disabled=true;if(+z.dataset.a===q.d)z.classList.add('ok');else if(z===o)z.classList.add('no')});f.innerHTML=`<div class="fb">${ok?'Chính xác! ':'Chưa đúng. '}${esc(q.g)}</div>`;onResult(key,ok,ok?.25:0)})
+  })}
+function vHoi(){
+  const b=cur,body=$('#body');let done=0,right=0;
+  body.innerHTML=`<p>10 câu hỏi lấy từ nội dung sách giáo khoa: 4 câu mức Biết, 2 câu mức Hiểu, 2 câu mức Vận dụng, 1 câu Đúng/Sai và 1 câu Trả lời ngắn. Câu sai sẽ được gom vào sổ tay ôn lại.</p><div style="display:grid;gap:14px">${b.hoi.map((q,i)=>qHTML(q,qid(b,i))).join('')}</div><div id="sum" style="margin-top:14px"></div>`;
+  bindQ(body,key=>b.hoi[+key.split('-')[1]],(key,ok)=>{done++;if(ok){right++;delete st.wrong[key]}else st.wrong[key]=1;
+    if(done===b.hoi.length){st.done[b.id]='hoi';$('#sum').innerHTML=`<div class="card"><p class="big">${right}/${b.hoi.length}</p><p>câu đúng ở bến ${b.id}.</p>${b.id<12?`<button class="pri" id="nx2">Sang bến ${b.id+1} →</button>`:''}</div>`;if(b.id<12)$('#nx2').onclick=()=>openBen(b.id+1)}save()});
+}
+function vQue(){const b=cur,q=b.que;
+  const fig=q.hinh?`<figure class="qfig"><img src="${esc(q.hinh)}" alt="${esc(q.ten)}" loading="lazy"><figcaption>${esc(q.hinhghi||'')}</figcaption></figure>`:'';
+  const ds=(q.doan||[q.mota]);const at=q.hinhsau||0;
+  const ps=ds.map((t,i)=>{const p=typeof t==='string'?`<p>${esc(t)}</p>`:`<p class="qh"><b>${esc(t.h)}</b></p><p>${esc(t.t)}</p>`;return p+(i+1===at?fig:'')}).join('');
+  const gn=q.ghinho?`<p class="qgn"><b>Ghi nhớ:</b> ${esc(q.ghinho)}</p>`:'';
+  const ng=(q.nguon||[]).length?`<p class="note qsrc">Nguồn: ${q.nguon.map(n=>`<a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.ten||('Wikipedia, '+n.t))}</a>`).join('; ')}.</p>`:'';
+  $('#body').innerHTML=`<div class="que"><p><b>Lúc ấy, ở quê em</b></p><h3>${esc(q.ten)}</h3>${at?'':fig}${ps}${gn}</div>${ng}<p class="note" style="margin-top:6px">Tư liệu địa phương Quảng Ninh, đọc thêm ngoài sách giáo khoa.</p>`}
+
+/* ---------- notebook ---------- */
+function book(){
+  stopAll();const keys=Object.keys(st.wrong);
+  app.innerHTML=`<section class="band"><div class="wrap"><button id="back">← Dòng sông</button><h2 style="margin:14px 0">Sổ tay ôn lại</h2>
+  ${keys.length?`<div style="display:grid;gap:14px">${keys.map(k=>{const [id,i]=k.split('-').map(Number),b=BEN.find(x=>x.id===id);return `<div><p class="note">Bến ${id}. ${esc(b.ten)}</p>${qHTML(b.hoi[i],k)}</div>`}).join('')}</div>`:'<p>Không còn câu nào cần ôn. Giỏi lắm!</p>'}</div></section>`;
+  $('#back').onclick=home;
+  bindQ(app,key=>{const [id,i]=key.split('-').map(Number);return BEN.find(x=>x.id===id).hoi[i]},(key,ok)=>{if(ok)delete st.wrong[key];save()});
+}
+
+/* ---------- exam ---------- */
+function exam(){
+  stopAll();
+  const opts=[['all','Cả 4 lớp'],['6','Lớp 6'],['7','Lớp 7'],['8','Lớp 8'],['9','Lớp 9']];
+  app.innerHTML=`<section class="band"><div class="wrap"><button id="back">← Dòng sông</button>
+  <h2 style="margin:14px 0 4px">Đề ôn tập</h2><p class="note">Chọn phạm vi ôn tập. Câu hỏi lấy ngẫu nhiên từ các bến của lớp đã chọn, mỗi lần làm là một đề khác. Đây là đề ôn tập của ứng dụng, không phải đề kiểm tra chính thức.</p>
+  <div class="row" style="margin-top:12px">${opts.map(([k,t])=>`<button class="pri" data-lop="${k}">${t}</button>`).join('')}</div></div></section>`;
+  $('#back').onclick=home;
+  app.querySelectorAll('[data-lop]').forEach(x=>x.onclick=()=>examRun(x.dataset.lop));
+}
+function examRun(lop){
+  stopAll();
+  const bens=BEN.filter(b=>lop==='all'||b.lop.split(',').map(t=>t.trim()).includes(lop));
+  const mc=[],ds=[];bens.forEach(b=>b.hoi.forEach((q,i)=>{if(q.ds)ds.push(qid(b,i));else if(!q.tl)mc.push(qid(b,i))}));
+  const nMC=Math.min(lop==='all'?24:16,mc.length),nDS=Math.min(4,ds.length),mins=lop==='all'?45:30;
+  const byOrder=(a,b)=>{const [x1,y1]=a.split('-').map(Number),[x2,y2]=b.split('-').map(Number);return x1-x2||y1-y2};
+  const pick=[...shuffle(mc).slice(0,nMC).sort(byOrder),...shuffle(ds).slice(0,nDS).sort(byOrder)];
+  const find=k=>{const [id,i]=k.split('-').map(Number);return BEN.find(x=>x.id===id).hoi[i]};
+  const ptMC=6/nMC, total=nMC+nDS, ptDS=4/nDS;
+  const fmt=x=>(Math.round(x*100)/100).toString().replace('.',',');
+  let left=mins*60;const score={};
+  const name=lop==='all'?'cả 4 lớp':'lớp '+lop;
+  app.innerHTML=`<section class="band"><div class="wrap"><div class="row" style="justify-content:space-between"><button id="back">← Chọn lại</button><span class="timer" id="tm">${mins}:00</span></div>
+  <h2 style="margin:14px 0 4px">Đề ôn tập ${name}</h2><p class="note">Phần I: ${nMC} câu nhiều lựa chọn, tổng 6 điểm. Phần II: ${nDS} câu Đúng/Sai, tổng 4 điểm; mỗi câu ${fmt(ptDS)} điểm; đúng 1, 2, 3 hoặc 4 ý thì được lần lượt 10%, 25%, 50% hoặc 100% số điểm của câu. Mỗi câu Phần I được ${fmt(ptMC)} điểm. Thang điểm 10, làm trong ${mins} phút.</p>
+  <h3 style="margin-top:16px">Phần I</h3><div style="display:grid;gap:12px">${pick.slice(0,nMC).map((k,j)=>qHTML(find(k),k).replace('<p><span class="lv">',`<p><b>Câu ${j+1}.</b> <span class="lv">`)).join('')}</div>
+  <h3 style="margin-top:16px">Phần II</h3><div style="display:grid;gap:12px">${pick.slice(nMC).map((k,j)=>qHTML(find(k),k).replace('<p><span class="lv">',`<p><b>Câu ${j+1}.</b> <span class="lv">`)).join('')}</div>
+  <div class="card" id="tot" style="margin-top:16px"><p class="big" id="pt">0</p><p id="ptx">điểm, đã làm 0/${total} câu.</p></div></div></section>`;
+  $('#back').onclick=exam;
+  const upd=()=>{const s=Object.values(score).reduce((a,b)=>a+b,0);$('#pt').textContent=fmt(s);$('#ptx').textContent=`điểm, đã làm ${Object.keys(score).length}/${total} câu.`};
+  bindQ(app,find,(k,ok,pts)=>{score[k]=find(k).ds?pts*ptDS:(ok?ptMC:0);if(!ok)st.wrong[k]=1;save();upd()});
+  timerId=setInterval(()=>{left--;const m=Math.floor(left/60),s=left%60;const t=$('#tm');if(!t){clearInterval(timerId);return}t.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;if(left<=0){clearInterval(timerId);t.textContent='Hết giờ';app.querySelectorAll('[data-q] button').forEach(b=>b.disabled=true)}},1000);
+}
+
+addEventListener('claude:export',e=>{try{e.detail.setRows('#app',BEN.map(b=>({Bến:b.id,'Thời kỳ':b.ten,'Mốc':b.moc,'Lớp':b.lop,'Câu chốt':b.chot})))}catch(x){}});
+const route=()=>{const m=/^#ben-(\d+)$/.exec(location.hash);if(m&&+m[1]>=1&&+m[1]<=12)openBen(+m[1]);else home()};
+addEventListener('hashchange',route);
+let lastPer=innerWidth<640;addEventListener('resize',()=>{const p=innerWidth<640;if(p!==lastPer&&$('#river')){lastPer=p;$('#rvwrap').outerHTML=riverSVG();app.querySelectorAll('.rv-node').forEach(g=>{const go=()=>openBen(+g.dataset.ben);g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}});
+{const h=id=>document.getElementById(id);h('hStart').onclick=()=>openBen(NXT()||1);h('hRiver').onclick=()=>{const r=$('#rvwrap')||app;r.scrollIntoView({behavior:'smooth',block:'start'})};h('hExam').onclick=exam;}
+route();
+}
+</script></body></html>
