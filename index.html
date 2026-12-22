@@ -102,6 +102,12 @@ body:not(.athome) header.hero{padding-bottom:18px}
 .rv-node.nxt .ring{animation:ringp 1.6s ease-in-out infinite}
 @keyframes ringp{0%,100%{stroke-width:7}50%{stroke-width:14}}
 @media (prefers-reduced-motion:reduce){button.cta,.rv-node.nxt .ring,header.hero .poster{animation:none}}
+.stage .sbg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;animation:kb 9s ease-out forwards}
+.stage .sbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 38%,rgba(0,0,0,.15) 62%,rgba(0,0,0,.7) 100%)}
+.stage .mocbig,.stage .ttl,.stage .sub,.stage .sp{position:relative;z-index:1}.stage .bar,.stage .tag{z-index:2}
+.stage .sp{flex:1 1 0}.stage .mocbig,.stage .ttl{text-shadow:0 2px 10px rgba(0,0,0,.6)}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+@media (prefers-reduced-motion:reduce){.stage .sbg{animation:none}}
 footer{border-top:1px solid var(--line)}
 .topnav{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-top:-8px;box-shadow:0 6px 8px -8px rgba(0,0,0,.35)}
 </style>
@@ -488,7 +494,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const LV={B:'Biết',H:'Hiểu',V:'Vận dụng'};
 let lens=null, timerId=null, playTimer=null;
-const stopAll=()=>{document.body.classList.remove('athome');clearTimeout(playTimer);try{speechSynthesis.cancel()}catch(e){}clearInterval(timerId);document.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(e){}})};
+const stopAll=()=>{try{if(curAudio){curAudio.pause();curAudio=null}}catch(e){}document.body.classList.remove('athome');clearTimeout(playTimer);try{speechSynthesis.cancel()}catch(e){}clearInterval(timerId);document.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(e){}})};
 document.body.classList.toggle('lop',!!st.lop);
 
 /* ---------- illustrations ---------- */
@@ -577,7 +583,9 @@ function renderBen(){
   app.querySelectorAll('[data-step]').forEach(x=>x.onclick=()=>{step=x.dataset.step;renderBen()});
   ({canh:vCanh,chung:vChung,hoi:vHoi,que:vQue})[step]();
 }
-function viVoice(){try{return speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang))}catch(e){return null}}
+const SIMG={"1": ["images/cc-01-2-ai.jpg", "images/que-01-ai.jpg", "images/cc-01-1-ai.jpg", "images/cc-02-1-ai.jpg", "images/cc-01-3.jpg"], "2": ["images/que-02-ai.jpg", "images/cc-02-3.jpg", "images/cc-02-1-ai.jpg", "images/cc-02-2-ai.jpg", "images/cc-03-1-ai.jpg", "images/cc-02-2-ai.jpg"], "3": ["images/cc-03-2-ai.jpg", "images/cc-03-1-ai.jpg", "images/cc-03-1.jpg", "images/que-03-ai.jpg", "images/cc-03-3.jpg"], "4": ["images/cc-02-2-ai.jpg", "images/cc-04-2.jpg", "images/cc-04-2-ai.jpg", "images/que-04-ai.jpg", "images/cc-04-1.jpg"], "5": ["images/cc-04-2-ai.jpg", "images/cc-05-1-ai.jpg", "images/que-05-ai.jpg", "images/cc-05-3.jpg", "images/cc-05-2-ai.jpg", "images/cc-05-1-ai.jpg"], "6": ["images/cc-04-2-ai.jpg", "images/cc-06-1-ai.jpg", "images/cc-06-2.jpg", "images/que-06-ai.jpg", "images/cc-06-3-ai.jpg", "images/cc-06-1-ai.jpg"], "7": ["images/cc-07-1-ai.jpg", "images/cc-07-3-ai.jpg", "images/cc-07-2.jpg", "images/cc-04-2-ai.jpg", "images/que-07-ai.jpg", "images/cc-07-2.jpg"], "8": ["images/que-08-ai.jpg", "images/cc-08-1.jpg", "images/cc-08-2-ai.jpg", "images/cc-08-3.jpg", "images/cc-08-3-ai.jpg", "images/cc-08-3-ai.jpg"], "9": ["images/cc-09-2.jpg", "images/cc-09-3.jpg", "images/cc-09-1-ai.jpg", "images/que-09-ai.jpg", "images/cc-10-1-ai.jpg", "images/cc-09-3.jpg"], "10": ["images/cc-10-1-ai.jpg", "images/cc-10-1-ai.jpg", "images/que-10-ai.jpg", "images/cc-10-2.jpg", "images/cc-10-2.jpg", "images/cc-10-3-ai.jpg", "images/cc-10-3-ai.jpg"], "11": ["images/cc-11-1-ai.jpg", "images/cc-11-2.jpg", "images/que-11-ai.jpg", "images/cc-11-3-ai.jpg", "images/cc-11-2.jpg", "images/cc-12-1-ai.jpg"], "12": ["images/cc-12-1-ai.jpg", "images/cc-12-2-ai.jpg", "images/cc-12-3.jpg", "images/que-12-ai.jpg", "images/cc-12-2-ai.jpg"]};
+let curAudio=null;
+function viVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang));return vs.find(v=>/natural|online|neural|google|hoaimy|hoài my/i.test(v.name))||vs[0]||null}catch(e){return null}}
 function vCanh(){
   const b=cur,body=$('#body');let i=0,playing=false,voice=true;
   const vf='video/ben-'+String(b.id).padStart(2,'0')+'.mp4';
@@ -594,12 +602,13 @@ function vCanh(){
   const draw=()=>{const last=i===b.canh.length,c=last?{moc:b.moc,tieu:'Câu chốt',loi:b.chot}:b.canh[i];
     stage.style.background=`linear-gradient(170deg,${b.mau},#0b2e2c)`;
     stage.innerHTML=`<div class="bar">${Array.from({length:n},(_,k)=>`<i class="${k<=i?'done':''}"></i>`).join('')}</div><span class="tag">Hoạt cảnh · ${i+1}/${n}</span>
-    <div class="mocbig fade">${esc(c.moc)}</div><div class="ttl fade">${esc(c.tieu)}</div>${illus(b.hinh)}<div class="sub fade">${esc(c.loi)}</div>`};
-  const speak=(t,done)=>{const v=viVoice();if(!voice||!v||!window.speechSynthesis){playTimer=setTimeout(done,Math.max(4500,t.length*70));return}
-    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=1;u.onend=()=>{playTimer=setTimeout(done,700)};u.onerror=()=>{playTimer=setTimeout(done,3000)};speechSynthesis.speak(u)}catch(e){playTimer=setTimeout(done,5000)}};
+    <div class="mocbig fade">${esc(c.moc)}</div><div class="ttl fade">${esc(c.tieu)}</div>${(SIMG[b.id]||[])[i]?`<div class="sbg" style="background-image:url('${(SIMG[b.id]||[])[i]}')"></div><div class="sp"></div>`:illus(b.hinh)}<div class="sub fade">${esc(c.loi)}</div>`};
+  const tts=(t,done)=>{const v=viVoice();if(!voice||!v||!window.speechSynthesis){playTimer=setTimeout(done,Math.max(4500,t.length*70));return}
+    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=1.2;u.onend=()=>{playTimer=setTimeout(done,500)};u.onerror=()=>{playTimer=setTimeout(done,3000)};speechSynthesis.speak(u)}catch(e){playTimer=setTimeout(done,5000)}};
+  const speak=(t,done,k)=>{if(!voice||k==null){tts(t,done);return}let ok=false,gone=false;const fb=()=>{if(gone||ok)return;gone=true;curAudio=null;tts(t,done)};const a=new Audio('audio/ben-'+String(b.id).padStart(2,'0')+'-'+(k+1)+'.mp3');a.onplaying=()=>{ok=true};a.onended=()=>{if(curAudio===a){curAudio=null;playTimer=setTimeout(done,500)}};a.onerror=fb;curAudio=a;try{const pr=a.play();if(pr&&pr.catch)pr.catch(fb)}catch(e){fb()}};
   const run=()=>{draw();if(!playing)return;const last=i===b.canh.length,t=last?b.chot:b.canh[i].loi;
-    speak(t,()=>{if(!playing)return;if(i<b.canh.length){i++;run()}else{playing=false;$('#cPlay').textContent='↻ Xem lại';st.done[b.id]=st.done[b.id]||'canh';save()}})};
-  const stopPlay=()=>{playing=false;clearTimeout(playTimer);try{speechSynthesis.cancel()}catch(e){}};
+    speak(t,()=>{if(!playing)return;if(i<b.canh.length){i++;run()}else{playing=false;$('#cPlay').textContent='↻ Xem lại';st.done[b.id]=st.done[b.id]||'canh';save()}},i)};
+  const stopPlay=()=>{playing=false;clearTimeout(playTimer);try{speechSynthesis.cancel()}catch(e){}try{if(curAudio){curAudio.pause();curAudio=null}}catch(e){}};
   $('#cPlay').onclick=()=>{try{$('#bVid').pause()}catch(e){}if(playing){stopPlay();$('#cPlay').textContent='▶ Phát tiếp';return}if(i===b.canh.length&&$('#cPlay').textContent.startsWith('↻'))i=0;playing=true;$('#cPlay').textContent='⏸ Tạm dừng';run()};
   $('#cPrev').onclick=()=>{stopPlay();$('#cPlay').textContent='▶ Phát tiếp';i=Math.max(0,i-1);draw()};
   $('#cNext').onclick=()=>{stopPlay();$('#cPlay').textContent='▶ Phát tiếp';i=Math.min(b.canh.length,i+1);draw()};
