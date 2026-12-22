@@ -615,7 +615,7 @@ function vCanh(){
   $('#cVoice').onchange=e=>{voice=e.target.checked;if(!voice)try{speechSynthesis.cancel()}catch(e){}};
   const bv=$('#bVid');if(bv){bv.onplay=()=>{if(playing){stopPlay();$('#cPlay').textContent='▶ Phát tiếp'}};bv.onended=()=>{st.done[b.id]=st.done[b.id]||'canh';save()};
     bv.onerror=()=>{const p=bv.parentNode.querySelector('.note');if(p)p.textContent='Chưa tải được video. Bạn kiểm tra kết nối mạng rồi mở lại bến này nhé.'}}
-  const note=()=>{$('#vNote').textContent=viVoice()?'Máy có giọng đọc tiếng Việt.':'Máy này chưa có giọng đọc tiếng Việt, hoạt cảnh vẫn tự chạy, bạn đọc phụ đề nhé.'};
+  const note=()=>{$('#vNote').textContent='Hoạt cảnh có lời đọc sẵn, cùng giọng với video. Bạn bật loa để nghe nhé.'};
   note();try{speechSynthesis.onvoiceschanged=note}catch(e){}
   draw();
 }
